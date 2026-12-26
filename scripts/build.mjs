@@ -32,7 +32,7 @@ const SPECIMEN_FIELDS = [
   'Photos', 'Measurements', 'Existing Materials', 'Notes',
 ];
 const CONCEPT_FIELDS = [
-  'Concept Code', 'Specimen', 'Concept Art', 'Idea', 'Challenge', 'Blocks', 'Materials',
+  'Concept Code', 'Specimen', 'Concept Art', 'Title', 'Idea', 'Challenge', 'Blocks', 'Materials',
 ];
 
 async function fetchAllRecords(tableId, fields) {
@@ -150,12 +150,15 @@ function pageShell({ prefix, title, tally, backLink, body }) {
 }
 
 function renderConceptCard(concept, specimenCode) {
+  // Title is the headline; concepts filed before it existed use their Idea.
+  const headline = concept.title || concept.idea || concept.code;
   const [artFile] = concept.artFiles;
   const art = artFile
-    ? `<div class="concept-art"><img src="../assets/images/concepts/${concept.id}/${artFile}" alt="Concept art for ${esc(concept.idea || concept.code)}"></div>`
+    ? `<div class="concept-art"><img src="../assets/images/concepts/${concept.id}/${artFile}" alt="Concept art for ${esc(headline)}"></div>`
     : `<div class="concept-art no-art"><div class="hint">No concept art yet</div></div>`;
 
   const rows = [
+    ['Idea', concept.title ? concept.idea : null, 'signal'],
     ['Challenge', concept.challenge, 'alt'],
     ['Blocks', concept.blocks, ''],
     ['Materials', concept.materials, ''],
@@ -169,7 +172,7 @@ function renderConceptCard(concept, specimenCode) {
       ${art}
       <div class="concept-body">
         <div class="concept-id">${esc(concept.code)} &middot; branch of ${esc(specimenCode)}</div>
-        <h3>${esc(concept.idea || concept.code)}</h3>
+        <h3>${esc(headline)}</h3>
         ${rows}
       </div>
     </div>`;
@@ -308,6 +311,7 @@ async function main() {
     const concept = {
       id: rec.id,
       code: f['Concept Code'] || rec.id,
+      title: (f['Title'] || '').trim() || null,
       idea: f['Idea'] || null,
       challenge: f['Challenge'] || null,
       blocks: f['Blocks'] || null,
