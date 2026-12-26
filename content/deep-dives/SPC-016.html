@@ -1,0 +1,84 @@
+<section class="dive" id="field-notes">
+  <div class="dive-head">
+    <div class="eyebrow">Field notes</div>
+    <h2>A city drawn in bollards</h2>
+    <p>Each dot is one bollard in Barcelona’s public inventory. There are no streets on this map. The bollards draw them.</p>
+  </div>
+  <div class="dot-map" data-dot-map="bollards" data-src="../assets/data/bollards.js">
+    <figure class="map-frame">
+      <canvas role="img" aria-label="Map of Barcelona made of 111,973 dots, one for each bollard. Old neighborhoods such as Gràcia, Sants and Sant Andreu show as dense tangles. The Eixample grid between them is nearly empty."></canvas>
+      <noscript><p>The map needs JavaScript. The counts beside it are the same data.</p></noscript>
+      <div class="north" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 19 19 5M10 5h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>N</div>
+      <figcaption><span class="map-caption" aria-live="polite"></span> <span class="map-credit">Sea at the bottom. Data: <a href="https://opendata-ajuntament.barcelona.cat/data/en/dataset/infraestructures-inventari-pilones">Open Data BCN</a>, Ajuntament de Barcelona, CC BY 4.0.</span></figcaption>
+    </figure>
+    <div class="map-controls">
+      <fieldset class="which">
+        <legend>Show me</legend>
+        <label><input type="radio" name="bollards-which" data-groups="" data-note="" checked><span class="name">Every bollard</span><span class="n">111,973</span></label>
+        <label><input type="radio" name="bollards-which" data-groups="b92 flexible" data-note="The Barcelona 92 in all its versions: 81,344."><span class="name">Barcelona 92<small>this one</small></span><span class="n">81,344</span><span class="bar" style="--w:100.0%"></span></label>
+        <label><input type="radio" name="bollards-which" data-groups="julia" data-note="Via Júlia is a street in Nou Barris. Its bollard has moved well beyond it."><span class="name">Via Julia</span><span class="n">7,553</span><span class="bar" style="--w:9.3%"></span></label>
+        <label><input type="radio" name="bollards-which" data-groups="flexible" data-note="The bendy ones. They look the same until something hits them."><span class="name">Barcelona 92, flexible</span><span class="n">6,742</span><span class="bar" style="--w:8.3%"></span></label>
+        <label><input type="radio" name="bollards-which" data-groups="gracia" data-note="5,476 bollards carry this name. We couldn’t find one on Passeig de Gràcia itself."><span class="name">Passeig de Gràcia</span><span class="n">5,476</span><span class="bar" style="--w:6.7%"></span></label>
+        <label><input type="radio" name="bollards-which" data-groups="ovni" data-note="257 bollards, filed under UFO. Half are within a few hundred meters of each other."><span class="name">Ovni<small>“UFO”</small></span><span class="n">257</span><span class="bar" style="--w:0.4%"></span></label>
+        <label><input type="radio" name="bollards-which" data-groups="anti" data-note="The inventory has its own entry for anti-terrorism bollards."><span class="name">Antiterrorista</span><span class="n">121</span><span class="bar" style="--w:0.4%"></span></label>
+      </fieldset>
+      <fieldset class="where">
+        <legend>Go to</legend>
+        <label><input type="radio" name="bollards-where" data-note="" checked><span>Whole city</span></label>
+        <label><input type="radio" name="bollards-where" data-at="2.1565,41.4010" data-width="1500" data-note="Gràcia: 1,763 bollards within 300 meters of Plaça del Sol."><span>Gràcia</span></label>
+        <label><input type="radio" name="bollards-where" data-at="2.1677,41.3945" data-width="1500" data-note="The Eixample: 97 bollards within 300 meters of this map’s center."><span>Eixample</span></label>
+        <label><input type="radio" name="bollards-where" data-at="2.1770,41.3828" data-width="1800" data-note="The old city: 1,029 bollards within 300 meters of Plaça de Sant Jaume."><span>Old city</span></label>
+        <label><input type="radio" name="bollards-where" data-at="2.1900,41.4355" data-width="1800" data-note="Sant Andreu: 1,252 bollards within 300 meters of its center."><span>Sant Andreu</span></label>
+      </fieldset>
+    </div>
+  </div>
+  <div class="notes">
+    <section class="note">
+      <div class="note-lbl">The count</div>
+      <div>
+        <h3>Nearly three in four are this one</h3>
+        <p>Barcelona’s inventory lists 111,973 bollards under 180 descriptions.[^pilones] The Barcelona 92, which includes the one photographed here,[^fabregas] accounts for 81,344 of them, in cast metal, PVC and flexible polymer, some fixed and some removable. Nine are painted red and white.[^pilones]</p>
+      </div>
+    </section>
+    <section class="note">
+      <div class="note-lbl">The story</div>
+      <div>
+        <h3>Designed by nobody in particular</h3>
+        <p>The Disseny Hub, the city’s design museum, includes this bollard in two of its walking itineraries. Where a designer’s name would go, it says “municipal services”, and dates the design to around 1992. Several companies make it.[^dh-sedeta,dh-elisava]</p>
+        <p>The museum calls it an elementary form with one more visible part, there to keep people on foot from having accidents.[^dh-sedeta] We take that part to be the steel ring, which is also the best place to grip if you want to add something.</p>
+        <p><b>Still looking:</b> the name and date suggest the Olympics, but we haven’t found a source that makes the link.</p>
+      </div>
+    </section>
+    <section class="note">
+      <div class="note-lbl">Barcelona’s version</div>
+      <div>
+        <h3>The old towns bristle. The grid doesn’t.</h3>
+        <p>Within 300 meters of Plaça del Sol, in Gràcia, there are 1,763 bollards. Draw the same circle around three spots in the Eixample and you get 65, 97 and 206.[^pilones]</p>
+        <p>Gràcia, Sants and Sant Andreu were towns of their own until a royal decree joined them to Barcelona in 1897,[^sants] and on the map you can still pick them out. Our reading, not a sourced fact: many of their streets are too narrow for a raised sidewalk, so a row of posts does the job of a curb.</p>
+      </div>
+    </section>
+    <section class="note">
+      <div class="note-lbl">Elsewhere</div>
+      <div>
+        <h3>Amsterdam took most of its bollards out</h3>
+        <p>Amsterdam’s red-brown <i lang="nl">Amsterdammertje</i> became the city’s basic model for bridges in 1915.[^nlwiki] The old cast-iron ones weighed 70 kilos, and there were about 100,000 in 1984.[^oudestadt] Higher curbs began to replace them in the 1990s, and by 2003 there were fewer than 40,000.[^nlwiki] Barcelona has more today than Amsterdam did in 1984.</p>
+      </div>
+    </section>
+    <section class="note">
+      <div class="note-lbl">Look closer</div>
+      <div>
+        <h3>Find a bendy one</h3>
+        <p>6,742 of the city’s Barcelona 92s are flexible polymer rather than metal.[^pilones] Look for one that’s leaning, or scuffed at bumper height.</p>
+      </div>
+    </section>
+    <section class="note">
+      <div class="note-lbl">Method</div>
+      <div>
+        <h3>How we counted</h3>
+        <p>We read the city’s live inventory on 25 December 2026 and kept every entry with a position and no removal date. A model’s count covers every description that starts with its name, so the Barcelona 92 total adds up six entries. Distances are straight lines from a point: Plaça del Sol (41.4010, 2.1565), three spots in the Eixample (41.3860, 2.1560; 41.3945, 2.1677; 41.3965, 2.1670), Plaça de Sant Jaume (41.3828, 2.1770) and central Sant Andreu (41.4355, 2.1900).</p>
+        <p>For Passeig de Gràcia, we looked within 80 meters of the avenue’s center line, from Plaça de Catalunya to Diagonal. The inventory covers the city of Barcelona, not the metropolitan area, and is only as accurate as the city’s records.</p>
+        <p>Check our work: <a href="../assets/data/counts.json">the counts</a> and <a href="https://github.com/donaldbell/augmented_artifacts/blob/main/scripts/make-maps.mjs">the script that did the counting</a>.</p>
+      </div>
+    </section>
+  </div>
+</section>

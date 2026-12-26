@@ -1,0 +1,171 @@
+{
+  "pilones": {
+    "author": "Ajuntament de Barcelona",
+    "title": "Infraestructures: inventari de pilones",
+    "publisher": "Open Data BCN, CC BY 4.0",
+    "date": "live table; newest entry 20 November 2026",
+    "url": "https://opendata-ajuntament.barcelona.cat/data/en/dataset/infraestructures-inventari-pilones",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20240921053556/https://opendata-ajuntament.barcelona.cat/data/en/dataset/infraestructures-inventari-pilones",
+    "note": "The archived page describes the dataset but not today’s counts. Ours are saved in <a href=\"../assets/data/counts.json\">counts.json</a>."
+  },
+  "bancs": {
+    "author": "Ajuntament de Barcelona",
+    "title": "Infraestructures: inventari de bancs",
+    "publisher": "Open Data BCN, CC BY 4.0",
+    "date": "live table; newest entry 16 November 2026",
+    "url": "https://opendata-ajuntament.barcelona.cat/data/en/dataset/infraestructures-inventari-bancs",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20241213000008/https://opendata-ajuntament.barcelona.cat/data/en/dataset/infraestructures-inventari-bancs",
+    "note": "The archived page describes the dataset but not today’s counts. Ours are saved in <a href=\"../assets/data/counts.json\">counts.json</a>."
+  },
+  "fabregas": {
+    "author": "Fàbregas",
+    "title": "Pilona Barcelona 92 (C-43-CH)",
+    "publisher": "On grupfabregas.com",
+    "date": "product page",
+    "url": "https://grupfabregas.com/en/product/pilona-barcelona-92/",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20260308183047/https://grupfabregas.com/en/product/pilona-barcelona-92/",
+    "quote": "with metal steel tube, with AISI 304 stainless steel ring",
+    "lang": "en"
+  },
+  "dh-sedeta": {
+    "author": "Disseny Hub Barcelona",
+    "title": "1. Pilona Barcelona 92",
+    "publisher": "itinerary 6, Centre Cívic La Sedeta",
+    "date": "undated",
+    "url": "https://www.dissenyhub.barcelona/es/1-pilona-barcelona-92",
+    "read": "2026-12-25",
+    "quote": "Diseñado por: Servicios municipales. Año del diseño: c.1992 […] Una forma elemental que incorpora un elemento más visible para evitar que los peatones se accidenten.",
+    "lang": "es"
+  },
+  "dh-elisava": {
+    "author": "Disseny Hub Barcelona",
+    "title": "4. Pilona Barcelona 92",
+    "publisher": "itinerary 1, Jardins d’Elisava",
+    "date": "undated",
+    "url": "https://www.dissenyhub.barcelona/es/4-pilona-barcelona-92",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20251212165306/https://www.dissenyhub.barcelona/es/4-pilona-barcelona-92"
+  },
+  "sants": {
+    "author": "Ajuntament de Barcelona",
+    "title": "Història",
+    "publisher": "Districte de Sants-Montjuïc",
+    "date": "undated",
+    "url": "https://ajuntament.barcelona.cat/sants-montjuic/ca/coneixeu-el-districte/historia",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20261109221252/https://ajuntament.barcelona.cat/sants-montjuic/ca/coneixeu-el-districte/historia",
+    "quote": "Finalment, el 1897, Sants es va annexionar definitivament a Barcelona, per reial decret, al mateix temps que Sant Martí, Sant Andreu, les Corts, Gràcia i Sant Gervasi.",
+    "lang": "ca"
+  },
+  "oudestadt": {
+    "author": "Wijkcentrum d’Oude Stadt",
+    "title": "Weetje: het Amsterdammertje",
+    "publisher": "On oudestadt.nl, a neighborhood center in Amsterdam",
+    "date": "undated",
+    "url": "https://oudestadt.nl/weetje-het-amsterdammetje/",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20260610114409/https://oudestadt.nl/weetje-het-amsterdammetje/",
+    "quote": "In 1984 waren er nog zo’n 100.000 Amsterdammertjes in het Amsterdamse straatbeeld.",
+    "lang": "nl"
+  },
+  "nlwiki": {
+    "author": "Wikipedia contributors",
+    "title": "Amsterdammertje (paaltje)",
+    "publisher": "Dutch Wikipedia",
+    "date": "living page",
+    "url": "https://nl.wikipedia.org/wiki/Amsterdammertje_(paaltje)",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20260412072756/https://nl.wikipedia.org/wiki/Amsterdammertje_(paaltje)",
+    "quote": "In 2003 was het aantal onder de 40.000 gedaald.",
+    "lang": "nl",
+    "note": "An encyclopedia, not a primary source. We looked for a city record of these figures and didn’t find one."
+  },
+  "indep": {
+    "author": "Loreto Sánchez Seoane",
+    "title": "Miguel Milá, el genio de la lámpara que creó los bancos urbanos de Barcelona",
+    "publisher": "El Independiente",
+    "date": "25 July 2023",
+    "url": "https://www.elindependiente.com/tendencias/cultura/2023/07/25/miguel-mila-el-genio-de-la-lampara-que-creo-los-bancos-urbanos-de-barcelona/",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20250215211022/https://www.elindependiente.com/tendencias/cultura/2023/07/25/miguel-mila-el-genio-de-la-lampara-que-creo-los-bancos-urbanos-de-barcelona/",
+    "quote": "patas más ligeras y ergonómicas de fundición de aluminio en vez de hierro, listones más anchos y robustos […] y alzado a una altura más conveniente, para sentarse y levantarse con mayor facilidad",
+    "lang": "es"
+  },
+  "ara-mila": {
+    "author": "Antoni Ribas Tur",
+    "title": "Muere a los 93 años Miguel Milá, decano del diseño clásico catalán",
+    "publisher": "Ara",
+    "date": "14 August 2024",
+    "url": "https://es.ara.cat/cultura/muere-93-anos-miguel-mila-decano-sencillo-diseno-catalan_1_5115270.html",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20241012155119/https://es.ara.cat/cultura/muere-93-anos-miguel-mila-decano-sencillo-diseno-catalan_1_5115270.html"
+  },
+  "dh-neo": {
+    "author": "Disseny Hub Barcelona",
+    "title": "1. Banco Neoromántico",
+    "publisher": "itinerary 4, Plaça de les Glòries Catalanes",
+    "date": "undated",
+    "url": "https://www.dissenyhub.barcelona/es/1-banco-neoromantico",
+    "read": "2026-12-25",
+    "quote": "Reinterpreta los bancos del siglo XIX y los adapta al gusto y al entorno actual, a la vez que garantiza su comodidad y resistencia.",
+    "lang": "es"
+  },
+  "urb-30": {
+    "author": "Urbidermis",
+    "title": "30 años de diseño urbano con Miguel Milá",
+    "publisher": "On urbidermis.com, the bench’s maker",
+    "date": "27 June 2022",
+    "url": "https://www.urbidermis.com/es/blog/30-anos-de-diseno-urbano-con-miguel-mila/",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20260906184511/https://www.urbidermis.com/es/blog/30-anos-de-diseno-urbano-con-miguel-mila/",
+    "quote": "surgido inicialmente a partir de un encargo que le hicieron su hermano Alfonso Milá y Federico Correa para la Plaza Real de Barcelona",
+    "lang": "es"
+  },
+  "urb-bio": {
+    "author": "Urbidermis",
+    "title": "Miguel Milá",
+    "publisher": "On urbidermis.com, the bench’s maker",
+    "date": "undated",
+    "url": "https://www.urbidermis.com/biographies/miguel-mila/",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20260906174931/https://www.urbidermis.com/biographies/miguel-mila/",
+    "quote": "In 1995, the Urban Division of Santa & Cole, today Urbidermis, asked him to design an urban bench.",
+    "lang": "en"
+  },
+  "beteve": {
+    "author": "Guillem Martínez",
+    "title": "La Rambla tindrà bancs públics al tram de Santa Mònica",
+    "publisher": "betevé",
+    "date": "23 February 2015",
+    "url": "https://beteve.cat/societat/la-rambla-tindra-bancs-publics-al-tram-de-santa-monica/",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20251212093701/https://beteve.cat/societat/la-rambla-tindra-bancs-publics-al-tram-de-santa-monica/",
+    "quote": "el consistori vol que sigui el model de banc predominant a la ciutat",
+    "lang": "ca"
+  },
+  "ara-benito": {
+    "author": "Marc Amat",
+    "title": "¿Quién es Benito, el nombre que aparece en los bancos, fuentes y papeleras de tu barrio?",
+    "publisher": "Ara",
+    "date": "2024",
+    "url": "https://es.ara.cat/economia/empresas/benito-nombre-aparece-bancos-fuentes-papeleras-barrio_1_5065446.html",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20240714164529/https://es.ara.cat/economia/empresas/benito-nombre-aparece-bancos-fuentes-papeleras-barrio_1_5065446.html",
+    "quote": "Si te sientas en un banco de la calle y te fijas bien, es muy probable que encuentres una pequeña placa.",
+    "lang": "es"
+  },
+  "beteve-seats": {
+    "author": "Guillem Martínez",
+    "title": "La Rambla tindrà bancs públics al tram de Santa Mònica",
+    "publisher": "betevé",
+    "date": "23 February 2015",
+    "url": "https://beteve.cat/societat/la-rambla-tindra-bancs-publics-al-tram-de-santa-monica/",
+    "read": "2026-12-25",
+    "archived": "https://web.archive.org/web/20251212093701/https://beteve.cat/societat/la-rambla-tindra-bancs-publics-al-tram-de-santa-monica/",
+    "quote": "Hi ha zones de la ciutat on els veïns les prefereixen individuals per evitar que hi hagi gent que s’hi estiri o hi dormi",
+    "lang": "ca"
+  }
+}
