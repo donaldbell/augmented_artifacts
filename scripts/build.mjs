@@ -10,6 +10,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { readPosition, findNeighborhood } from './photo-location.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -87,9 +88,12 @@ async function makeCopies(att, destDir) {
   }
   const { autoOrient } = await sharp(original).metadata();
   const widths = [...new Set(WIDTHS.map(w => Math.min(w, autoOrient.width)))];
-  // Copies carry no camera metadata, so no GPS position is published.
+  // The largest copy keeps the camera's data, including where the photo was taken:
+  // the neighborhood is read from it on every build. The smaller ones stay lean.
   const made = await Promise.all(widths.map(async width => {
-    const { data, info } = await sharp(original).autoOrient().resize({ width }).webp({ quality: 78 }).toBuffer({ resolveWithObject: true });
+    const copy = sharp(original).autoOrient().resize({ width }).webp({ quality: 78 });
+    if (width === Math.max(...widths)) copy.keepExif();
+    const { data, info } = await copy.toBuffer({ resolveWithObject: true });
     return { data, name: `${att.id}-${info.width}x${info.height}.webp` };
   }));
   await mkdir(destDir, { recursive: true });
@@ -138,6 +142,16 @@ function picture(pic, { alt, sizes, prefix = '', load, max = Infinity }) {
   const fallback = copies.find(c => c.width >= 800) || copies.at(-1);
   const hint = { first: ' fetchpriority="high"', lazy: ' loading="lazy"' }[load] || '';
   return `<img src="${url(fallback)}" srcset="${copies.map(c => `${url(c)} ${c.width}w`).join(', ')}" sizes="${sizes}" width="${fallback.width}" height="${fallback.height}" alt="${esc(alt)}"${hint}>`;
+}
+
+// The neighborhood of the first photo that knows where it was taken.
+async function neighborhoodFromPhotos(photos, areas) {
+  for (const { dir, copies } of photos) {
+    const { exif } = await sharp(path.join(DOCS, dir, copies.at(-1).file)).metadata();
+    const name = findNeighborhood(exif && readPosition(exif), areas);
+    if (name) return name;
+  }
+  return null;
 }
 
 function esc(str) {
@@ -360,15 +374,20 @@ async function main() {
   await mkdir(DOCS, { recursive: true });
 
   console.log('Preparing pictures...');
+  const { areas } = JSON.parse(await readFile(path.join(ROOT, 'content', 'neighborhoods.json'), 'utf8'));
   const specimens = [];
   for (const rec of specimenRecords) {
     const f = rec.fields;
     const photos = await preparePictures(f['Photos'], 'specimens', rec.id);
+    // What's typed in Airtable wins. A blank is filled in from the photo.
+    const typed = (f['Neighborhood'] || '').trim();
+    const neighborhood = typed || await neighborhoodFromPhotos(photos, areas);
+    if (!typed) console.log(`  ${f['Specimen Code'] || rec.id}: neighborhood ${neighborhood ? `from the photo, ${neighborhood}` : 'unknown (no GPS in the photo, or outside Barcelona)'}`);
     specimens.push({
       id: rec.id,
       code: f['Specimen Code'] || rec.id,
       name: f['Name'] || 'Untitled specimen',
-      neighborhood: f['Neighborhood'] || null,
+      neighborhood,
       dateSpotted: fmtDate(f['Date Spotted']),
       measurements: f['Measurements'] || null,
       existingMaterials: f['Existing Materials'] || null,
