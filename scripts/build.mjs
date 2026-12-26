@@ -5,7 +5,7 @@
 // Requires Node 20+ (uses global fetch) and an AIRTABLE_TOKEN env var scoped
 // read-only to the base below.
 
-import { mkdir, writeFile, copyFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, copyFile, cp } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -106,6 +106,28 @@ function fmtDate(value) {
   return `${dd}.${mm}.${yy}`;
 }
 
+// Field notes cite sources as [^key] or [^key,key2]. Keys live in content/references.json.
+// Numbers follow first use; every reference links back to each place it's cited.
+function withReferences(html, refs, where) {
+  const order = [], uses = {};
+  const text = html.replace(/\[\^([\w-]+(?:,[\w-]+)*)\]/g, (_, keys) => `<sup class="fn">${keys.split(',').map(key => {
+    if (!refs[key]) throw new Error(`${where} cites "${key}", which isn't in content/references.json`);
+    if (!order.includes(key)) order.push(key);
+    const n = order.indexOf(key) + 1, use = (uses[key] = (uses[key] || 0) + 1);
+    return `<a id="cite-${n}-${use}" href="#ref-${n}" aria-label="Reference ${n}">${n}</a>`;
+  }).join('<span aria-hidden="true">,</span>')}</sup>`);
+  if (!order.length) return html;
+  const day = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const items = order.map((key, i) => {
+    const r = refs[key], n = i + 1;
+    const back = Array.from({ length: uses[key] }, (_, u) =>
+      `<a href="#cite-${n}-${u + 1}" aria-label="Back to use ${u + 1} of reference ${n}">&uarr;${uses[key] > 1 ? String.fromCharCode(97 + u) : ''}</a>`).join(' ');
+    return `<li id="ref-${n}"><div>${esc(r.author)}, <a href="${esc(r.url)}">${esc(r.title)}</a>. ${esc(r.publisher[0].toUpperCase() + r.publisher.slice(1))}, ${esc(r.date)}. Read ${day(r.read)}.${r.archived ? ` <a href="${esc(r.archived)}">Archived copy</a>.` : ''} <span class="back-refs">${back}</span></div>${r.quote ? `<blockquote lang="${r.lang}">${esc(r.quote)}</blockquote>` : ''}${r.note ? `<p>${r.note}</p>` : ''}</li>`;
+  }).join('\n');
+  const end = text.lastIndexOf('</section>');
+  return `${text.slice(0, end)}  <div class="references" id="references"><h3>References</h3>\n<ol>\n${items}\n</ol></div>\n</section>`;
+}
+
 function datafield(label, value) {
   if (value) {
     return `<div class="datafield"><div class="lbl">${esc(label)}</div><div class="val">${esc(value)}</div></div>`;
@@ -178,7 +200,7 @@ function renderConceptCard(concept, specimenCode) {
     </div>`;
 }
 
-function renderSpecimenPage(specimen, concepts, specimenCount) {
+function renderSpecimenPage(specimen, concepts, specimenCount, dive) {
   const [heroFile] = specimen.photoFiles;
   const heroPhoto = heroFile
     ? `<div class="hero-photo"><img src="../assets/images/specimens/${specimen.id}/${heroFile}" alt="${esc(specimen.name)}, as found"></div>`
@@ -207,6 +229,7 @@ function renderSpecimenPage(specimen, concepts, specimenCount) {
       <div class="eyebrow">Specimen ${esc(specimen.code)}</div>
       <h1>${esc(specimen.name).replace(/\n/g, '<br>')}</h1>
       <div class="meta-row">${chips}</div>
+      ${dive ? `<div class="jump"><a href="#field-notes">Read the field notes</a>${concepts.length ? `<a href="#branches">See ${concepts.length} concept${concepts.length === 1 ? '' : 's'}</a>` : ''}</div>` : ''}
       <div class="datafields">
         ${datafield('Materials', specimen.existingMaterials)}
         ${datafield('Measurements', specimen.measurements)}
@@ -215,11 +238,13 @@ function renderSpecimenPage(specimen, concepts, specimenCount) {
     </div>
   </div>
 
-  <div class="branch-header">
+  ${dive || ''}
+
+  <div class="branch-header" id="branches">
     <h2>Branches</h2>
     <div class="count">${concepts.length} concept${concepts.length === 1 ? '' : 's'} filed against this specimen</div>
   </div>
-  ${branches}`;
+  ${branches}${dive && dive.includes('data-dot-map') ? '\n  <script src="../assets/js/dot-map.js" defer></script>' : ''}`;
 
   return pageShell({
     prefix: '../',
@@ -347,10 +372,20 @@ async function main() {
     path.join(DOCS, 'assets', 'img', 'favicon.svg')
   );
 
+  for (const dir of ['js', 'data']) {
+    await cp(path.join(ROOT, 'assets', dir), path.join(DOCS, 'assets', dir), { recursive: true });
+  }
+
   await writeFile(path.join(DOCS, 'index.html'), renderIndexPage(specimens));
+  const refs = JSON.parse(await readFile(path.join(ROOT, 'content', 'references.json'), 'utf8'));
   for (const specimen of specimens) {
     const concepts = conceptsBySpecimen.get(specimen.id) || [];
-    const html = renderSpecimenPage(specimen, concepts, specimens.length);
+    // Hand-written field notes, one HTML fragment per specimen code. Optional.
+    const divePath = path.join(ROOT, 'content', 'deep-dives', `${specimen.code}.html`);
+    const dive = existsSync(divePath)
+      ? withReferences(await readFile(divePath, 'utf8'), refs, specimen.code)
+      : null;
+    const html = renderSpecimenPage(specimen, concepts, specimens.length, dive);
     await writeFile(path.join(DOCS, 'specimens', `${specimen.code}.html`), html);
   }
 
