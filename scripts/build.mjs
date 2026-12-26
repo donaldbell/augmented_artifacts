@@ -2,13 +2,14 @@
 // Field Archive static site generator.
 // Fetches Specimens + Concepts from Airtable and writes static HTML into docs/.
 //
-// Requires Node 20+ (uses global fetch) and an AIRTABLE_TOKEN env var scoped
+// Requires Node 20.12+, `npm ci` (for sharp, which resizes pictures) and an AIRTABLE_TOKEN env var scoped
 // read-only to the base below.
 
-import { mkdir, writeFile, readFile, copyFile, cp } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, readdir, rm, copyFile, cp } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -56,36 +57,87 @@ async function fetchAllRecords(tableId, fields) {
   return records;
 }
 
-function slugForAttachment(att) {
-  const ext = path.extname(att.filename || '') || '.jpg';
-  const base = path.basename(att.filename || att.id, ext)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '')
-    .slice(0, 40);
-  return `${att.id}-${base || 'file'}${ext.toLowerCase()}`;
+// Pictures. The originals stay in Airtable; the site only stores WebP copies at
+// these widths, named by attachment id, so each picture is processed once. To
+// remake a picture, delete its files and build again.
+const WIDTHS = [480, 800, 1200, 1600];
+const kept = new Set();        // every picture file this build uses
+let pictureFailures = 0;
+
+async function findCopies(att, destDir) {
+  const names = existsSync(destDir) ? await readdir(destDir) : [];
+  const copies = names
+    .map(name => ({ name, m: name.match(/^(att\w+)-(\d+)x(\d+)\.webp$/) }))
+    .filter(({ m }) => m && m[1] === att.id)
+    .map(({ name, m }) => ({ file: name, width: Number(m[2]), height: Number(m[3]) }))
+    .sort((a, b) => a.width - b.width);
+  return copies.length ? copies : null;
 }
 
-async function downloadAttachments(attachments, destDir) {
-  if (!attachments || !attachments.length) return [];
-  await mkdir(destDir, { recursive: true });
-  const results = [];
-  for (const att of attachments) {
-    const filename = slugForAttachment(att);
-    const dest = path.join(destDir, filename);
-    if (!existsSync(dest)) {
-      const res = await fetch(att.url);
-      if (!res.ok) {
-        console.warn(`  ! failed to download attachment ${att.id}: ${res.status}`);
-        continue;
-      }
-      const buf = Buffer.from(await res.arrayBuffer());
-      await writeFile(dest, buf);
-      console.log(`  downloaded ${filename}`);
-    }
-    results.push(filename);
+async function makeCopies(att, destDir) {
+  // A build from before this existed may have left the original here. Use it if so.
+  const old = existsSync(destDir) && (await readdir(destDir)).find(n => n.startsWith(`${att.id}-`) && !n.endsWith('.webp'));
+  let original;
+  if (old) {
+    original = await readFile(path.join(destDir, old));
+  } else {
+    const res = await fetch(att.url);
+    if (!res.ok) throw new Error(`download answered ${res.status}`);
+    original = Buffer.from(await res.arrayBuffer());
   }
-  return results;
+  const { autoOrient } = await sharp(original).metadata();
+  const widths = [...new Set(WIDTHS.map(w => Math.min(w, autoOrient.width)))];
+  // Copies carry no camera metadata, so no GPS position is published.
+  const made = await Promise.all(widths.map(async width => {
+    const { data, info } = await sharp(original).autoOrient().resize({ width }).webp({ quality: 78 }).toBuffer({ resolveWithObject: true });
+    return { data, name: `${att.id}-${info.width}x${info.height}.webp` };
+  }));
+  await mkdir(destDir, { recursive: true });
+  for (const { name, data } of made) await writeFile(path.join(destDir, name), data);
+  console.log(`  ${att.id}: ${Math.round(original.length / 1024)} KB original, copies ${made.map(m => Math.round(m.data.length / 1024)).join(' / ')} KB`);
+}
+
+async function preparePictures(attachments, kind, recordId) {
+  const destDir = path.join(DOCS, 'assets', 'images', kind, recordId);
+  const pictures = [];
+  for (const att of attachments || []) {
+    try {
+      if (!await findCopies(att, destDir)) await makeCopies(att, destDir);
+      const copies = await findCopies(att, destDir);
+      for (const c of copies) kept.add(path.join(destDir, c.file));
+      pictures.push({ dir: `assets/images/${kind}/${recordId}`, copies });
+    } catch (err) {
+      pictureFailures++;
+      console.warn(`  ! skipped picture ${att.id}: ${err.message}`);
+    }
+  }
+  return pictures;
+}
+
+// Removes pictures that are no longer in Airtable. Skipped if any picture
+// failed, so a bad day at Airtable can't empty the site.
+async function removeUnusedPictures() {
+  if (pictureFailures) return console.warn('  ! some pictures failed, so nothing was cleaned up');
+  const root = path.join(DOCS, 'assets', 'images');
+  if (!existsSync(root)) return;
+  let removed = 0;
+  for (const entry of await readdir(root, { recursive: true, withFileTypes: true })) {
+    const file = path.join(entry.parentPath, entry.name);
+    if (entry.isFile() && !kept.has(file)) { await rm(file); removed++; }
+  }
+  if (removed) console.log(`  removed ${removed} unused picture files`);
+}
+
+// `sizes` tells the browser how wide the picture is shown, so it can pick a copy.
+// max leaves out copies bigger than a small card needs, even on a sharp phone screen.
+// load: 'first' for the main picture on the page, 'lazy' for ones further down.
+function picture(pic, { alt, sizes, prefix = '', load, max = Infinity }) {
+  const { dir } = pic;
+  const copies = pic.copies.filter((c, i) => i === 0 || c.width <= max);
+  const url = c => `${prefix}${dir}/${c.file}`;
+  const fallback = copies.find(c => c.width >= 800) || copies.at(-1);
+  const hint = { first: ' fetchpriority="high"', lazy: ' loading="lazy"' }[load] || '';
+  return `<img src="${url(fallback)}" srcset="${copies.map(c => `${url(c)} ${c.width}w`).join(', ')}" sizes="${sizes}" width="${fallback.width}" height="${fallback.height}" alt="${esc(alt)}"${hint}>`;
 }
 
 function esc(str) {
@@ -143,6 +195,7 @@ function pageShell({ prefix, title, tally, backLink, body }) {
 <title>${esc(title)}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${prefix}assets/css/site.css">
 <link rel="icon" href="${prefix}assets/img/favicon.svg" type="image/svg+xml">
@@ -171,12 +224,12 @@ function pageShell({ prefix, title, tally, backLink, body }) {
 `;
 }
 
-function renderConceptCard(concept, specimenCode) {
+function renderConceptCard(concept, specimenCode, sizes) {
   // Title is the headline; concepts filed before it existed use their Idea.
   const headline = concept.title || concept.idea || concept.code;
-  const [artFile] = concept.artFiles;
-  const art = artFile
-    ? `<div class="concept-art"><img src="../assets/images/concepts/${concept.id}/${artFile}" alt="Concept art for ${esc(headline)}"></div>`
+  const [artwork] = concept.art;
+  const art = artwork
+    ? `<div class="concept-art">${picture(artwork, { alt: `Concept art for ${headline}`, sizes, prefix: '../', load: 'lazy' })}</div>`
     : `<div class="concept-art no-art"><div class="hint">No concept art yet</div></div>`;
 
   const rows = [
@@ -201,9 +254,11 @@ function renderConceptCard(concept, specimenCode) {
 }
 
 function renderSpecimenPage(specimen, concepts, specimenCount, dive) {
-  const [heroFile] = specimen.photoFiles;
-  const heroPhoto = heroFile
-    ? `<div class="hero-photo"><img src="../assets/images/specimens/${specimen.id}/${heroFile}" alt="${esc(specimen.name)}, as found"></div>`
+  // Concept cards share the row, so one card is shown much wider than five.
+  const conceptSizes = `(max-width: 680px) calc(100vw - 42px), ${[1122, 546][concepts.length - 1] || 354}px`;
+  const [hero] = specimen.photos;
+  const heroPhoto = hero
+    ? `<div class="hero-photo">${picture(hero, { alt: `${specimen.name}, as found`, sizes: '(max-width: 860px) calc(100vw - 62px), 542px', prefix: '../', load: 'first' })}</div>`
     : `<div class="hero-photo no-photo"><div class="hint">No photo yet</div></div>`;
 
   const chips = [specimen.neighborhood, specimen.dateSpotted ? `Spotted ${specimen.dateSpotted}` : null]
@@ -214,7 +269,7 @@ function renderSpecimenPage(specimen, concepts, specimenCount, dive) {
     ? `
   <div class="tree"></div>
   <div class="concepts">
-    ${concepts.map(c => renderConceptCard(c, specimen.code)).join('\n')}
+    ${concepts.map(c => renderConceptCard(c, specimen.code, conceptSizes)).join('\n')}
   </div>`
     : `
   <div class="no-concepts"><div class="body-text">No concepts filed yet &mdash; check back soon.</div></div>`;
@@ -255,10 +310,10 @@ function renderSpecimenPage(specimen, concepts, specimenCount, dive) {
   });
 }
 
-function renderArchiveCard(specimen) {
-  const [photoFile] = specimen.photoFiles;
-  const photo = photoFile
-    ? `<div class="archive-photo"><img src="assets/images/specimens/${specimen.id}/${photoFile}" alt="${esc(specimen.name)}"></div>`
+function renderArchiveCard(specimen, index) {
+  const [photograph] = specimen.photos;
+  const photo = photograph
+    ? `<div class="archive-photo">${picture(photograph, { alt: specimen.name, sizes: '(max-width: 555px) calc(100vw - 42px), (max-width: 860px) calc(50vw - 34px), 262px', max: 800, load: index === 0 ? 'first' : index > 3 ? 'lazy' : '' })}</div>`
     : `<div class="archive-photo no-photo"><div class="hint">No photo yet</div></div>`;
 
   return `
@@ -282,7 +337,7 @@ function renderIndexPage(specimens) {
     <h1>The Field Archive</h1>
   </div>
   <div class="archive-grid">
-    ${specimens.map(renderArchiveCard).join('\n')}
+    ${specimens.map((s, i) => renderArchiveCard(s, i)).join('\n')}
   </div>`;
 
   return pageShell({
@@ -304,14 +359,11 @@ async function main() {
 
   await mkdir(DOCS, { recursive: true });
 
-  console.log('Downloading attachments...');
+  console.log('Preparing pictures...');
   const specimens = [];
   for (const rec of specimenRecords) {
     const f = rec.fields;
-    const photoFiles = await downloadAttachments(
-      f['Photos'],
-      path.join(DOCS, 'assets', 'images', 'specimens', rec.id)
-    );
+    const photos = await preparePictures(f['Photos'], 'specimens', rec.id);
     specimens.push({
       id: rec.id,
       code: f['Specimen Code'] || rec.id,
@@ -321,17 +373,14 @@ async function main() {
       measurements: f['Measurements'] || null,
       existingMaterials: f['Existing Materials'] || null,
       notes: f['Notes'] || null,
-      photoFiles,
+      photos,
     });
   }
 
   const conceptsBySpecimen = new Map();
   for (const rec of conceptRecords) {
     const f = rec.fields;
-    const artFiles = await downloadAttachments(
-      f['Concept Art'],
-      path.join(DOCS, 'assets', 'images', 'concepts', rec.id)
-    );
+    const art = await preparePictures(f['Concept Art'], 'concepts', rec.id);
     const specimenLink = (f['Specimen'] || [])[0];
     const concept = {
       id: rec.id,
@@ -341,7 +390,7 @@ async function main() {
       challenge: f['Challenge'] || null,
       blocks: f['Blocks'] || null,
       materials: f['Materials'] || null,
-      artFiles,
+      art,
     };
     if (!specimenLink) {
       console.warn(`  ! concept ${concept.code} has no linked specimen, skipping`);
@@ -389,6 +438,7 @@ async function main() {
     await writeFile(path.join(DOCS, 'specimens', `${specimen.code}.html`), html);
   }
 
+  await removeUnusedPictures();
   await writeFile(path.join(DOCS, '.nojekyll'), '');
 
   console.log(`Done. Wrote ${specimens.length + 1} pages to docs/.`);
