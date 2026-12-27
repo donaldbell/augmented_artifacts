@@ -167,5 +167,169 @@
     "archived": "https://web.archive.org/web/20251212093701/https://beteve.cat/societat/la-rambla-tindra-bancs-publics-al-tram-de-santa-monica/",
     "quote": "Hi ha zones de la ciutat on els veïns les prefereixen individuals per evitar que hi hagi gent que s’hi estiri o hi dormi",
     "lang": "ca"
+  },
+  "fonts": {
+    "author": "Ajuntament de Barcelona",
+    "title": "Fonts de beure de la ciutat de Barcelona",
+    "publisher": "Open Data BCN, CC BY 4.0",
+    "date": "2026 list, updated 25 March 2026; 2019 list",
+    "url": "https://opendata-ajuntament.barcelona.cat/data/en/dataset/fonts",
+    "read": "2026-12-26",
+    "archived": "https://web.archive.org/web/20251101190022/https://opendata-ajuntament.barcelona.cat/data/en/dataset/fonts",
+    "note": "The archived page describes the dataset but not today’s counts. Ours are saved in <a href=\"../assets/data/counts.json\">counts.json</a>."
+  },
+  "metropolis-tres": {
+    "author": "Jordi Díaz Callejo",
+    "title": "Three cities, three characteristic fountains",
+    "publisher": "Barcelona Metròpolis, the city’s magazine, no. 101",
+    "date": "undated page",
+    "url": "https://web.archive.org/web/20220814121932/https://www.barcelona.cat/bcnmetropolis/2007-2017/en/dossier/tres-ciutats-i-tres-fonts-caracteristiques/",
+    "read": "2026-12-26",
+    "quote": "practically half the public fountains on our streets are from the Barcelona Series",
+    "lang": "en",
+    "note": "The city has taken this page down, so the link goes to an archived copy."
+  },
+  "metropolis-wallace": {
+    "author": "Jordi Díaz Callejo",
+    "title": "Wallace fountains: between romanticism and marketing",
+    "publisher": "Barcelona Metròpolis, the city’s magazine, no. 101",
+    "date": "undated page",
+    "url": "https://web.archive.org/web/20220814132834/https://www.barcelona.cat/bcnmetropolis/2007-2017/en/dossier/les-fonts-wallace-entre-romanticisme-marqueting/",
+    "read": "2026-12-26",
+    "quote": "it is unquestionable that at least one fountain, this one, did not arrive for the Universal Exposition of 1888",
+    "lang": "en",
+    "note": "The city has taken this page down, so the link goes to an archived copy."
+  },
+  "aigues": {
+    "author": "Museu de les Aigües",
+    "title": "Barcelona Model Fountain",
+    "publisher": "On Google Arts & Culture",
+    "date": "undated",
+    "url": "https://artsandculture.google.com/asset/font-model-barcelona/6AEc18QYP2SL2A",
+    "read": "2026-12-26",
+    "quote": "This fountain is popularly known as the Barcelona model, although it also has other names such as the Columna fountain.",
+    "lang": "en"
+  },
+  "fab-c10": {
+    "author": "Fàbregas",
+    "title": "Barc.Romántica 1 tap Fountain (C-10)",
+    "publisher": "On grupfabregas.com",
+    "date": "product page",
+    "url": "https://grupfabregas.com/en/product/barc-romantica-1-tap-fountain/",
+    "read": "2026-12-26",
+    "archived": "https://web.archive.org/web/20260612141307/https://grupfabregas.com/en/product/barc-romantica-1-tap-fountain/",
+    "quote": "Barcino Romántica model fountain in cast iron with drain grate and chromed brass push-button tap",
+    "lang": "en"
+  },
+  "fab-tap": {
+    "author": "Fàbregas",
+    "title": "Polishing timed tap (GRIF-10)",
+    "publisher": "On grupfabregas.com",
+    "date": "product page",
+    "url": "https://grupfabregas.com/en/product/polishing-timed-tap/",
+    "read": "2026-12-26",
+    "archived": "https://web.archive.org/web/20260515073413/https://grupfabregas.com/en/product/polishing-timed-tap/",
+    "quote": "7 second timed push button. 4-position water flow regulator that goes from 0.06 to 0.10 L/second.",
+    "lang": "en"
+  },
+  "guia-fonts": {
+    "author": "Barcelona Cicle de l’Aigua",
+    "title": "Guia de criteris tècnics generals de fonts de beure de la ciutat de Barcelona",
+    "publisher": "Ajuntament de Barcelona, PDF, sections 3 and 5",
+    "date": "October 2026",
+    "url": "https://ajuntament.barcelona.cat/urbanisme-accio-climatica-mobilitat-pla-barris-serveis-urbans/sites/default/files/PrescripcionsTecniquesGuia_tecnica_fonts_publiques.pdf",
+    "read": "2026-12-26",
+    "quote": "es conservaran i s’instal·laran únicament els models de fonts tipus Barcelona, Capella, Sant Miquel, Canaletes o Wallace",
+    "lang": "ca"
+  },
+  "fonts-2010": {
+    "author": "Ajuntament de Barcelona, Medi Ambient",
+    "title": "Informe sobre les actuacions a les fonts i a la xarxa de l’aigua freàtica de Barcelona",
+    "publisher": "BCNROC, the city’s document archive, PDF",
+    "date": "February 2010",
+    "url": "https://bcnroc.ajuntament.barcelona.cat/jspui/bitstream/11703/88753/1/4977.pdf",
+    "read": "2026-12-26",
+    "archived": "https://web.archive.org/web/20250922171038/https://bcnroc.ajuntament.barcelona.cat/jspui/bitstream/11703/88753/1/4977.pdf",
+    "quote": "Existeixen a Barcelona 1650 fonts públiques",
+    "lang": "ca",
+    "note": "We read the archived copy. The original didn’t load for us."
+  },
+  "beteve-fonts": {
+    "author": "betevé newsroom",
+    "title": "Tots els districtes menys Sarrià-Sant Gervasi i Nou Barris tenen una font de Canaletes",
+    "publisher": "betevé",
+    "date": "8 August 2015",
+    "url": "https://beteve.cat/societat/fonts-canaletes-ciutat/",
+    "read": "2026-12-26",
+    "archived": "https://web.archive.org/web/20251207103955/https://beteve.cat/societat/fonts-canaletes-ciutat/",
+    "quote": "Barcelona és una de les ciutats europees amb més fonts, amb un total de 1.670",
+    "lang": "ca"
+  },
+  "semafors": {
+    "author": "Ajuntament de Barcelona",
+    "title": "Infraestructures: inventari de semàfors",
+    "publisher": "Open Data BCN, CC BY 4.0",
+    "date": "live table; newest cabinet 21 July 2025",
+    "url": "https://opendata-ajuntament.barcelona.cat/data/en/dataset/infraestructures-inventari-semafors",
+    "read": "2026-12-26",
+    "archived": "https://web.archive.org/web/20240921104323/https://opendata-ajuntament.barcelona.cat/data/en/dataset/infraestructures-inventari-semafors",
+    "note": "The archived page describes the dataset but not today’s counts. Ours are saved in <a href=\"../assets/data/counts.json\">counts.json</a>."
+  },
+  "semafors-key": {
+    "author": "Ajuntament de Barcelona",
+    "title": "Infraestructures: tipologia de semàfors",
+    "publisher": "Open Data BCN, CC BY 4.0",
+    "date": "live table",
+    "url": "https://opendata-ajuntament.barcelona.cat/data/en/dataset/infraestructures-tipologia-semafors",
+    "read": "2026-12-26"
+  },
+  "temps-menta": {
+    "author": "El Temps",
+    "title": "Article on Menta, Auna and Catalan telecoms",
+    "publisher": "El Temps no. 975, pages 40–42, PDF",
+    "date": "February 2003",
+    "url": "https://www.eltemps.cat/documents/el-temps_2003_02_0975_0040_0042.pdf",
+    "read": "2026-12-26",
+    "quote": "El principal operador de cable a Catalunya, Menta, ha quedat completament absorbit pel grup estatal Auna.",
+    "lang": "ca",
+    "note": "The title is our description. We couldn’t make out the printed one in the scan’s text."
+  },
+  "pais-ono": {
+    "author": "El País",
+    "title": "Ono cierra la compra de Auna y reestructura su accionariado",
+    "publisher": "El País",
+    "date": "5 November 2005",
+    "url": "https://elpais.com/diario/2005/11/05/economia/1131145204_850215.html",
+    "read": "2026-12-26",
+    "quote": "El cableoperador Ono formalizó ayer la compra de Auna Telecomunicaciones TLC por 2.251 millones de euros",
+    "lang": "es"
+  },
+  "rtve-ono": {
+    "author": "RTVE.es / Agencias",
+    "title": "La británica Vodafone confirma la compra de la española Ono por 7.200 millones de euros",
+    "publisher": "RTVE",
+    "date": "17 March 2014",
+    "url": "https://www.rtve.es/noticias/20140317/vodafone-acuerda-compra-ono-7200-millones-euros/898121.shtml",
+    "read": "2026-12-26"
+  },
+  "artforce": {
+    "author": "Artforce Brisbane",
+    "title": "About",
+    "publisher": "On artforcebrisbane.com.au, a Brisbane City Council program",
+    "date": "undated",
+    "url": "https://artforcebrisbane.com.au/about/",
+    "read": "2026-12-26",
+    "archived": "https://web.archive.org/web/20260722074228/https://artforcebrisbane.com.au/about/",
+    "quote": "Since it began in 1999, the Brisbane City Council initiative has welcomed more than 5,000 volunteers who’ve painted over 1200 boxes.",
+    "lang": "en"
+  },
+  "guia-tapes": {
+    "author": "Ajuntament de Barcelona",
+    "title": "Guia tècnica de reixes i tapes en àmbits municipals a la ciutat de Barcelona",
+    "publisher": "PDF, table 1",
+    "date": "March 2018",
+    "url": "https://web.archive.org/web/20251215020951/https://ajuntament.barcelona.cat/ecologiaurbana/sites/default/files/Annex_D_Guia_Reixes_Tapes.pdf",
+    "read": "2026-12-26",
+    "note": "The city has taken this page down, so the link goes to an archived copy."
   }
 }

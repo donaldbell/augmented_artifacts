@@ -1,0 +1,81 @@
+<section class="dive" id="field-notes">
+  <div class="dive-head">
+    <div class="eyebrow">Field notes</div>
+    <h2>The fountain with too many names</h2>
+    <p>It’s the one you picture when you think of a Barcelona street fountain. Several foundries have sold it, each under its own name, and nobody seems to have signed it.</p>
+  </div>
+  <div class="dot-map" data-dot-map="fountains" data-src="../assets/data/fountains.js">
+    <figure class="map-frame">
+      <canvas role="img" aria-label="Map of Barcelona made of 1,760 dots, one for each public drinking fountain. They’re spread evenly across the city, with clusters on Montjuïc and in the larger parks."></canvas>
+      <noscript><p>The map needs JavaScript. The counts beside it are the same data.</p></noscript>
+      <div class="north" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 19 19 5M10 5h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>N</div>
+      <figcaption><span class="map-caption" aria-live="polite"></span> <span class="map-credit">Sea at the bottom. Data: <a href="https://opendata-ajuntament.barcelona.cat/data/en/dataset/fonts">Open Data BCN</a>, Ajuntament de Barcelona, CC BY 4.0.</span></figcaption>
+    </figure>
+    <div class="map-controls">
+      <fieldset class="which">
+        <legend>Show me</legend>
+        <label><input type="radio" name="fountains-which" data-groups="" data-note="" checked><span class="name">Every drinking fountain</span><span class="n">1,760</span></label>
+        <label><input type="radio" name="fountains-which" data-groups="since2019" data-note="Not on the city’s 2019 list: 109 fountains. In the same years, 50 others dropped off it."><span class="name">New to the list<small>since 2019</small></span><span class="n">109</span></label>
+      </fieldset>
+      <fieldset class="where">
+        <legend>Go to</legend>
+        <label><input type="radio" name="fountains-where"  data-note="" checked><span>Whole city</span></label>
+        <label><input type="radio" name="fountains-where" data-at="2.1604,41.3695" data-width="3400" data-note="El Poble-sec has 77, more than any other neighborhood. It takes in much of Montjuïc."><span>Poble-sec</span></label>
+        <label><input type="radio" name="fountains-where" data-at="2.1565,41.4010" data-width="1500" data-note="Gràcia: 9 fountains within 300 meters of Plaça del Sol, against 1,763 bollards."><span>Gràcia</span></label>
+        <label><input type="radio" name="fountains-where" data-at="2.1893,41.3795" data-width="1800" data-note="Barceloneta: 14 fountains within 300 meters of its center."><span>Barceloneta</span></label>
+      </fieldset>
+    </div>
+  </div>
+  <div class="notes">
+    <section class="note">
+      <div class="note-lbl">The count</div>
+      <div>
+        <h3>About one for every thousand people</h3>
+        <p>The city’s 2026 list has 1,760 drinking fountains, all on the mains supply. It had 1,701 in 2019. From a typical fountain, the next one is about 98 meters away in a straight line.[^fonts]</p>
+        <p>The city’s own magazine has put it at one fountain per thousand residents, and said only Rome, among European capitals, had more in total.[^metropolis-tres]</p>
+      </div>
+    </section>
+    <section class="note">
+      <div class="note-lbl">The story</div>
+      <div>
+        <h3>Barcino, Condal, Barcelona</h3>
+        <p>The magazine calls this design the Barcelona Series, because many companies have sold it, each with small variations and each under a name that points back to the city: Barcino, Condal, Barcelona. It reckoned that nearly half the city’s fountains belonged to the series.[^metropolis-tres] The Museu de les Aigües knows it as the Barcelona model, or the Columna.[^aigues]</p>
+        <p>The one photographed here matches Fàbregas’s C-10, sold as the Barcino Romántica.[^fab-c10] A complete set weighs around 250 kilos.[^metropolis-tres]</p>
+        <p><b>Still looking:</b> we haven’t found who drew the original, or when.</p>
+      </div>
+    </section>
+    <section class="note">
+      <div class="note-lbl">Barcelona’s version</div>
+      <div>
+        <h3>In the old towns, it’s one of five</h3>
+        <p>The city’s guide to installing fountains allows only five types in the old city, the Eixample and the historic centers of the towns Barcelona absorbed: Barcelona, Capella, Sant Miquel, Canaletes and Wallace. Sants, where we found this one, is on that list.[^guia-fonts]</p>
+        <p>The guide also says where a fountain should stand. Corners, never the middle of a block. Close to a crossing where possible. Never on a street less than 3 meters wide.[^guia-fonts]</p>
+      </div>
+    </section>
+    <section class="note">
+      <div class="note-lbl">Elsewhere</div>
+      <div>
+        <h3>Rome’s has a trick</h3>
+        <p>Rome’s cast-iron <i lang="it">nasone</i>, “big nose”, has no tap, so the water never stops. Block the end of the spout with a finger and it jumps out of a small hole on top, at drinking height.[^metropolis-tres]</p>
+        <p>Paris has the Wallace, and so does Barcelona. The usual story is that Richard Wallace gave the city twelve for the 1888 Universal Exposition. The magazine’s own research doubts it: the earliest trace it found of one on the Rambla is a cartoon from September 1892.[^metropolis-wallace]</p>
+      </div>
+    </section>
+    <section class="note">
+      <div class="note-lbl">Look closer</div>
+      <div>
+        <h3>Time the tap</h3>
+        <p>This tap has its maker’s name on the barrel: Fàbregas. The company sells one like it for cast-iron fountains, with a 7-second push button and a flow of 0.06 to 0.10 liters a second.[^fab-tap] By our arithmetic, one push gives you between 0.4 and 0.7 liters, so a small bottle should fill in one or two.</p>
+        <p>The magazine thinks that’s why the design has lasted: it takes modern water-saving taps without being altered.[^metropolis-tres]</p>
+      </div>
+    </section>
+    <section class="note">
+      <div class="note-lbl">Method</div>
+      <div>
+        <h3>How we counted</h3>
+        <p>We read the city’s 2026 list on 26 December 2026 and compared its fountain codes with the 2019 list. A code that’s new may be a new fountain, or an old one that was moved or renumbered. The list doesn’t say which model each fountain is, so we can’t map the Barcelona Series by itself. Distances are straight lines, from Plaça del Sol (41.4010, 2.1565) and from a point in Barceloneta (41.3795, 2.1893).</p>
+        <p>Other counts differ. A city report gave 1,650 in 2010,[^fonts-2010] and betevé 1,670 in 2015.[^beteve-fonts]</p>
+        <p>Check our work: <a href="../assets/data/counts.json">the counts</a> and <a href="https://github.com/donaldbell/augmented_artifacts/blob/main/scripts/make-maps.mjs">the script that did the counting</a>.</p>
+      </div>
+    </section>
+  </div>
+</section>
