@@ -100,7 +100,7 @@ function setUp(root) {
         if (x > -size && y > -size && x < W + size && y < H + size) ctx.fillRect(x - half, y - half, size, size);
       }
     };
-    const base = (0.9 + near * 1.6) * dpr;
+    const base = (0.9 + near * 1.6) * dpr * (map.total < 10000 ? 2.4 : 1);   // a short list needs bigger dots
     for (const key in map.groups) if (!on.includes(key)) plot(key, on.length ? color('--steel-soft') : color('--ink'), (on.length ? 0.32 : 0.5) + near * 0.35, base);
     for (const key of on) {
       const few = map.groups[key].length;                        // rare models need a bigger dot to be seen at all
