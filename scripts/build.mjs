@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // Field Archive static site generator.
-// Fetches Specimens + Concepts from Airtable and writes static HTML into docs/.
+// Fetches Specimens + Concepts from Airtable, adds the concepts in content/concepts/ (the Field Archive
+// Studio puts them there), and writes static HTML into docs/.
 //
 // Requires Node 20.12+, `npm ci` (for sharp, which resizes pictures) and an AIRTABLE_TOKEN env var scoped
 // read-only to the base below.
 
 import { mkdir, writeFile, readFile, readdir, rm, copyFile, cp } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -15,6 +17,8 @@ import { readPosition, findNeighborhood } from './photo-location.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DOCS = path.join(ROOT, 'docs');
+const CONCEPTS_DIR = path.join(ROOT, 'content', 'concepts');
+const REPO_URL = 'https://github.com/donaldbell/augmented_artifacts';
 
 const BASE_ID = 'app0RuO42lb4FLov0';
 const SPECIMENS_TABLE_ID = 'tbl8kUsFvFztzd1PD';
@@ -58,7 +62,7 @@ async function fetchAllRecords(tableId, fields) {
   return records;
 }
 
-// Pictures. The originals stay in Airtable; the site only stores WebP copies at
+// Pictures. The originals stay in Airtable or content/concepts/; the site only stores WebP copies at
 // these widths, named by attachment id, so each picture is processed once. To
 // remake a picture, delete its files and build again.
 const WIDTHS = [480, 800, 1200, 1600];
@@ -81,6 +85,8 @@ async function makeCopies(att, destDir) {
   let original;
   if (old) {
     original = await readFile(path.join(destDir, old));
+  } else if (att.file) {
+    original = await readFile(att.file);
   } else {
     const res = await fetch(att.url);
     if (!res.ok) throw new Error(`download answered ${res.status}`);
@@ -118,7 +124,34 @@ async function preparePictures(attachments, kind, recordId) {
   return pictures;
 }
 
-// Removes pictures that are no longer in Airtable. Skipped if any picture
+// One folder per concept: concept.json, the art, a scale drawing, and any design files. A folder without a
+// concept.json is left out. A faulty one is skipped with a warning, so it can't stop the rest of the site.
+async function readConceptFolders() {
+  if (!existsSync(CONCEPTS_DIR)) return [];
+  const found = [];
+  for (const folder of (await readdir(CONCEPTS_DIR)).sort()) {
+    const dir = path.join(CONCEPTS_DIR, folder);
+    if (!existsSync(path.join(dir, 'concept.json'))) continue;
+    try {
+      const c = JSON.parse(await readFile(path.join(dir, 'concept.json'), 'utf8'));
+      if (!/^CON-\d+$/.test(c.code) || !c.specimen || !(c.title || c.idea)) throw new Error('it needs a code, a specimen and a title or idea');
+      if (found.some(x => x.code === c.code)) throw new Error(`${c.code} is already taken`);
+      let art = [];
+      if (c.art) {
+        const file = path.join(dir, path.basename(c.art));
+        const id = `att${createHash('sha1').update(await readFile(file)).digest('hex').slice(0, 14)}`;
+        art = await preparePictures([{ id, file }], 'concepts', c.code);
+      }
+      found.push({ ...c, art, files: `${REPO_URL}/tree/main/content/concepts/${encodeURIComponent(folder)}` });
+    } catch (err) {
+      pictureFailures++;   // so its pictures aren't cleaned away while it's broken
+      console.warn(`  ! skipped concept folder ${folder}: ${err.message}`);
+    }
+  }
+  return found;
+}
+
+// Removes pictures that are no longer used. Skipped if any picture
 // failed, so a bad day at Airtable can't empty the site.
 async function removeUnusedPictures() {
   if (pictureFailures) return console.warn('  ! some pictures failed, so nothing was cleaned up');
@@ -248,6 +281,7 @@ function renderConceptCard(concept, specimenCode, sizes) {
 
   const rows = [
     ['Idea', concept.title ? concept.idea : null, 'signal'],
+    ['Design', concept.design, ''],
     ['Challenge', concept.challenge, 'alt'],
     ['Blocks', concept.blocks, ''],
     ['Materials', concept.materials, ''],
@@ -257,12 +291,13 @@ function renderConceptCard(concept, specimenCode, sizes) {
         <div class="field-text">${esc(val)}</div>`).join('');
 
   return `
-    <div class="concept-card">
+    <div class="concept-card" id="${esc(concept.code)}">
       ${art}
       <div class="concept-body">
         <div class="concept-id">${esc(concept.code)} &middot; branch of ${esc(specimenCode)}</div>
         <h3>${esc(headline)}</h3>
-        ${rows}
+        ${rows}${concept.files ? `
+        <a class="concept-files" href="${esc(concept.files)}">Drawing and files on GitHub</a>` : ''}
       </div>
     </div>`;
 }
@@ -419,6 +454,15 @@ async function main() {
     conceptsBySpecimen.get(specimenLink).push(concept);
   }
 
+  const folders = await readConceptFolders();
+  console.log(`  ${folders.length} concepts from content/concepts`);
+  for (const concept of folders) {
+    const specimen = specimens.find(s => s.code === concept.specimen);
+    if (!specimen) { console.warn(`  ! ${concept.code} belongs to ${concept.specimen}, which isn't in Airtable, skipping`); continue; }
+    if (!conceptsBySpecimen.has(specimen.id)) conceptsBySpecimen.set(specimen.id, []);
+    conceptsBySpecimen.get(specimen.id).push(concept);
+  }
+
   for (const specimen of specimens) {
     specimen.conceptCount = (conceptsBySpecimen.get(specimen.id) || []).length;
   }
@@ -444,6 +488,15 @@ async function main() {
     await cp(path.join(ROOT, 'assets', dir), path.join(DOCS, 'assets', dir), { recursive: true });
   }
 
+  // What the pages show, as data. The studio reads it to list the objects and to see when a concept is live.
+  await writeFile(path.join(DOCS, 'assets', 'data', 'archive.json'), `${JSON.stringify(specimens.map(s => {
+    const [photo] = s.photos, file = photo?.copies.at(-1).file;
+    return {
+      id: s.id, code: s.code, name: s.name, neighborhood: s.neighborhood || '', measurements: s.measurements || '', materials: s.existingMaterials || '', notes: s.notes || '',
+      photo: photo ? { id: file.split('-')[0], path: `${photo.dir}/${file}` } : null,
+      concepts: (conceptsBySpecimen.get(s.id) || []).map(c => ({ code: c.code, title: c.title || '', idea: (c.idea || '').slice(0, 160), updated: c.updated })),
+    };
+  }), null, 1)}\n`);
   await writeFile(path.join(DOCS, 'index.html'), renderIndexPage(specimens));
   const refs = JSON.parse(await readFile(path.join(ROOT, 'content', 'references.json'), 'utf8'));
   for (const specimen of specimens) {
