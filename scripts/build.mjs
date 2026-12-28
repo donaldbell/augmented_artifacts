@@ -142,13 +142,36 @@ async function readConceptFolders() {
         const id = `att${createHash('sha1').update(await readFile(file)).digest('hex').slice(0, 14)}`;
         art = await preparePictures([{ id, file }], 'concepts', c.code);
       }
-      found.push({ ...c, art, files: `${REPO_URL}/tree/main/content/concepts/${encodeURIComponent(folder)}` });
+      const rev = await readNewestRevision(c, dir, folder);
+      found.push({ ...c, art, rev, files: `${REPO_URL}/tree/main/content/concepts/${encodeURIComponent(folder)}` });
     } catch (err) {
       pictureFailures++;   // so its pictures aren't cleaned away while it's broken
       console.warn(`  ! skipped concept folder ${folder}: ${err.message}`);
     }
   }
   return found;
+}
+
+// Rev A is the quick concept. A later revision is the one somebody could make, in a folder of its own with
+// its model and the files to print or cut. The page shows the newest. A faulty one is left off with a warning.
+const REV_FILE = /^files\/[a-z0-9][a-z0-9.-]*\.(stl|3mf|dxf|svg|step)$/;
+async function readNewestRevision(concept, dir, folder) {
+  const rev = Array.isArray(concept.revs) ? concept.revs.at(-1) : null;
+  if (!rev) return null;
+  try {
+    if (!/^[B-Z]$/.test(rev.letter) || rev.folder !== `rev-${rev.letter.toLowerCase()}` || !rev.summary) throw new Error('it needs a letter, a folder and a summary');
+    const file = path.join(dir, rev.folder, 'view.png');
+    const id = `att${createHash('sha1').update(await readFile(file)).digest('hex').slice(0, 14)}`;
+    const [view] = await preparePictures([{ id, file }], 'concepts', concept.code);
+    const at = kind => `${REPO_URL}/${kind}/main/content/concepts/${encodeURIComponent(folder)}/${rev.folder}`;
+    const parts = (rev.parts || []).map(p => ({ ...p, files: (p.files || []).filter(f => REV_FILE.test(f) && existsSync(path.join(dir, rev.folder, f))) }));
+    const extra = ['files/fit-test.stl', 'files/model.step', 'model.sc'].filter(f => existsSync(path.join(dir, rev.folder, f)));
+    return { letter: rev.letter, summary: rev.summary, view, parts, extra, raw: at('raw'), guide: `${at('blob')}/README.md` };
+  } catch (err) {
+    pictureFailures++;
+    console.warn(`  ! left Rev ${rev.letter} off ${concept.code}: ${err.message}`);
+    return null;
+  }
 }
 
 // Removes pictures that are no longer used. Skipped if any picture
@@ -271,6 +294,30 @@ function pageShell({ prefix, title, tally, backLink, body }) {
 `;
 }
 
+function renderRevision(rev, headline, sizes) {
+  const link = (f, text = f.split('/').pop()) => `<a href="${esc(`${rev.raw}/${f}`)}">${esc(text)}</a>`;
+  const group = (how, title) => {
+    const rows = rev.parts.filter(p => p.how === how && p.files.length);
+    return rows.length ? `
+          <h5>${title}</h5>
+          <ul>${rows.map(p => `<li>${esc(p.name)}, ${esc(p.material)}: ${p.files.map(f => link(f)).join(', ')}</li>`).join('')}</ul>` : '';
+  };
+  const buy = rev.parts.filter(p => p.how === 'buy').map(p => `${p.qty > 1 ? `${p.qty} ` : ''}${p.name.toLowerCase()} (${p.material})`);
+  const names = { 'files/fit-test.stl': 'fit test, to print first', 'files/model.step': 'STEP model', 'model.sc': 'SolidCraft model' };
+  return `
+        <section class="revision" aria-label="Rev ${esc(rev.letter)}">
+          <h4>Rev ${esc(rev.letter)}, the one to make</h4>
+          ${rev.view ? picture(rev.view, { alt: `3D model of ${headline}, Rev ${rev.letter}, on the real object`, sizes, prefix: '../', load: 'lazy' }) : ''}
+          <div>
+          <p>${esc(rev.summary)}</p>${group('3D print', 'To 3D print')}${group('laser cut', 'To laser cut')}${buy.length ? `
+          <h5>To buy</h5>
+          <ul>${buy.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+          <p>Also: ${rev.extra.map(f => link(f, names[f])).join(', ')}.</p>
+          <p>Nobody has built or load-tested it yet. <a href="${esc(rev.guide)}">How to make it, and what&rsquo;s still open</a></p>
+          </div>
+        </section>`;
+}
+
 function renderConceptCard(concept, specimenCode, sizes) {
   // Title is the headline; concepts filed before it existed use their Idea.
   const headline = concept.title || concept.idea || concept.code;
@@ -296,8 +343,8 @@ function renderConceptCard(concept, specimenCode, sizes) {
       <div class="concept-body">
         <div class="concept-id">${esc(concept.code)} &middot; branch of ${esc(specimenCode)}</div>
         <h3>${esc(headline)}</h3>
-        ${rows}${concept.files ? `
-        <a class="concept-files" href="${esc(concept.files)}">Drawing and files on GitHub</a>` : ''}
+        ${rows}${concept.rev ? renderRevision(concept.rev, headline, sizes) : ''}${concept.files ? `
+        <a class="concept-files" href="${esc(concept.files)}">Everything for ${esc(concept.code)} on GitHub</a>` : ''}
       </div>
     </div>`;
 }
