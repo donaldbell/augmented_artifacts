@@ -1,0 +1,119 @@
+[
+ {
+  "id": "recBRkSaWkknkApkG",
+  "code": "SPC-017",
+  "name": "Park Chair with Arms (Fabregas)",
+  "neighborhood": "Sants",
+  "measurements": "Outside length 700.00 mm, Width 622.00 mm, Height 787.00 mm, arm width is 53 mm, seat depth is 460 mm",
+  "materials": "6 technical wood slats measuring 700x110x35 mm and ductile cast iron legs with a hammered finish",
+  "notes": "Fabregas product MODO08-0700-MT, with DWG and PDF dimensions:\nhttps://grupfabregas.com/en/product/chair-modo08-in-cast-iron-and-technical-wood/",
+  "photo": {
+   "id": "attG1vWH5nhUqm5eE",
+   "path": "assets/images/specimens/recBRkSaWkknkApkG/attG1vWH5nhUqm5eE-1600x1600.webp"
+  },
+  "concepts": [
+   {
+    "code": "CON-101",
+    "title": "Armrest Clip-On Bag Hook and Tray",
+    "idea": "A paper-clip-style clamp that slides horizontally onto the chair's armrest and pinches it from the inside face outwards. The outer part has a hook or small prot",
+    "updated": "2026-12-28T13:19:44.843Z"
+   }
+  ]
+ },
+ {
+  "id": "recPsShBVOlVwHOum",
+  "code": "SPC-018",
+  "name": "Common Drinking Fountain (Fabregas)",
+  "neighborhood": "Sants",
+  "measurements": "Outside length 390.00 mm, Width 635.00 mm, Height 1160.00 mm",
+  "materials": "cast iron with drain grate and chromed brass push-button tap",
+  "notes": "Fabregas product number C-10, PDF with size details and DWG file available:\nhttps://grupfabregas.com/en/product/barc-romantica-1-tap-fountain/\n\nAlso see tap dimensions: https://grupfabregas.com/en/product/polishing-timed-tap/",
+  "photo": {
+   "id": "att7CRJk2Pz47eh4M",
+   "path": "assets/images/specimens/recPsShBVOlVwHOum/att7CRJk2Pz47eh4M-1600x1600.webp"
+  },
+  "concepts": []
+ },
+ {
+  "id": "recVV1tRild7oHyhN",
+  "code": "SPC-021",
+  "name": "Utility box",
+  "neighborhood": "Les Corts",
+  "measurements": "",
+  "materials": "",
+  "notes": "Sizes vary, but all types seem to have a similar top shape with a recessed channel. I imagine we can design to clamp into this channel to hang or fit components, create shelter, add shelves, etc.",
+  "photo": {
+   "id": "attWGCYws8QcYHljg",
+   "path": "assets/images/specimens/recVV1tRild7oHyhN/attWGCYws8QcYHljg-1600x1200.webp"
+  },
+  "concepts": []
+ },
+ {
+  "id": "recmoBvdVCvrorrzD",
+  "code": "SPC-016",
+  "name": "Common Barcelona Pylon/Bollard (Fabregas)",
+  "neighborhood": "Camp d'en Grassot i Gràcia Nova",
+  "measurements": "8.5 cm diameter, 12 cm cap height, 3 cm chrome band height, 79 cm total height",
+  "materials": "Rust inhibited metal with reflective chrome band",
+  "notes": "Chrome band is inset slightly allowing for designs to possibly cinch or bite or strap for securing. Fabregas product number C-43-CH: https://grupfabregas.com/en/product/pilona-barcelona-92/",
+  "photo": {
+   "id": "attt8TKKoZGfclaZK",
+   "path": "assets/images/specimens/recmoBvdVCvrorrzD/attt8TKKoZGfclaZK-1600x1600.webp"
+  },
+  "concepts": [
+   {
+    "code": "CON-019",
+    "title": "",
+    "idea": "Motorized Mini Disco Ball and Spotlight Combo. Positionable spotlight/flashlight holder. Use for block parties, special neighborhood events, store openings. Pai"
+   },
+   {
+    "code": "CON-018",
+    "title": "",
+    "idea": "A simple platform with a LEGO layer where neighborhood kids can add to and modify the scene."
+   },
+   {
+    "code": "CON-020",
+    "title": "",
+    "idea": "A Topper with 4 Slots to Hold or Combine Chain"
+   },
+   {
+    "code": "CON-017",
+    "title": "",
+    "idea": "Pillar Planter. A holder that supports a standard size potted plant on top of the pillar."
+   },
+   {
+    "code": "CON-016",
+    "title": "",
+    "idea": "Add an inexpensive, lasercut birdhouse that friction-fits to the top of the pillar. Easy to maintain, easy to remove."
+   }
+  ]
+ },
+ {
+  "id": "rectc1bwTJMnkVBn0",
+  "code": "SPC-019",
+  "name": "Banco Modo Park Bench w/Arms (fabregas) C-106",
+  "neighborhood": "Les Corts",
+  "measurements": "74 cm high, 178 cm wide, 36 cm seat depth, 10.5 cm board width, 6.2 cm arm width",
+  "materials": "6 tropical wood slats measuring 1800x110x35 mm, with open pore fungicidal and water-repellent varnish and ductile iron legs with oven-baked polyester oxiron finish.",
+  "notes": "Fabregas bench model C-106. PDF with precise measurements and DWG file available online: https://grupfabregas.com/producto/banco-modo/ This particular bench found throughout the Jardins de Bacardí park in front of Camp Nou. ",
+  "photo": {
+   "id": "attcXP2Eg8ph31v20",
+   "path": "assets/images/specimens/rectc1bwTJMnkVBn0/attcXP2Eg8ph31v20-1600x1600.webp"
+  },
+  "concepts": []
+ },
+ {
+  "id": "reczME6pvLAeVDmso",
+  "code": "SPC-020",
+  "name": "BCN Papelera w/extinguishers (Benito)",
+  "neighborhood": "Sants",
+  "measurements": "545 cm width, 440 cm bin OD, 950 cm height, 520 cm bin height",
+  "materials": "Steel treated treated with Ferrus, a protective process that guarantees high resistance to corrosion. ",
+  "notes": "Product number is PA606B, manufactured by Benito. Fabregas has their own version with round legs, no cigarette wipe on the sides, no embossed BCN shield, and various can capacities. Can can rotate (tip forward) for easy emptying, especially if bag fails or is missing. Benito product page includes detailed PDF of all measurements plus CAD download. https://www.benito.com/en/site-furnishing/homologados-barcelona/bcn-e--PA606B.html",
+  "photo": {
+   "id": "attH7cXN3HXn1vrub",
+   "path": "assets/images/specimens/reczME6pvLAeVDmso/attH7cXN3HXn1vrub-1600x1600.webp"
+  },
+  "concepts": []
+ }
+]
