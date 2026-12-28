@@ -507,7 +507,9 @@ async function main() {
     const specimen = specimens.find(s => s.code === concept.specimen);
     if (!specimen) { console.warn(`  ! ${concept.code} belongs to ${concept.specimen}, which isn't in Airtable, skipping`); continue; }
     if (!conceptsBySpecimen.has(specimen.id)) conceptsBySpecimen.set(specimen.id, []);
-    conceptsBySpecimen.get(specimen.id).push(concept);
+    // A concept brought from Airtable into the studio keeps its number. Once it's published from there, that copy is the one to show.
+    const list = conceptsBySpecimen.get(specimen.id), old = list.findIndex(c => c.code === concept.code);
+    if (old < 0) list.push(concept); else list[old] = concept;
   }
 
   for (const specimen of specimens) {
