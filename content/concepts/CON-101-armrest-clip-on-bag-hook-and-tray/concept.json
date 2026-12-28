@@ -1,0 +1,14 @@
+{
+  "code": "CON-101",
+  "specimen": "SPC-017",
+  "title": "Armrest Clip-On Bag Hook and Tray",
+  "idea": "A paper-clip-style clamp that slides horizontally onto the chair's armrest and pinches it from the inside face outwards. The outer part has a hook or small protrusion for hanging a backpack handle, so the bag stays off the ground but within reach. The top surface is flat and works as a small tray for a vermouth glass, a water bottle or snacks.",
+  "design": "Paper-Clip Perch. Slide it flat over the armrest from the sitter's side until it clicks past the outer edge. Pull it back towards you to remove. Spring steel pinches the bar between rubber pads. Bag weight levers the lower jaw up against the underside, and the rubber bump behind the outer edge stops it sliding back.",
+  "challenge": "The clamp has to grip a 53 mm wide armrest firmly enough to carry a loaded backpack without tipping or sliding off. The tray has to stay level and hold a drink steady while the hook takes the bag's weight, and it should go on and come off by hand with no tools.",
+  "blocks": "The armrest's exact profile and thickness, including the hammered cast iron finish, haven't been confirmed, so the clamp's fit and grip are untested. A heavy bag could pull the clamp off or spill the drink, and the tray's weight limit is unknown.",
+  "materials": "Bent spring steel or a flexible plastic such as nylon for the clip, with rubber or felt padding on the gripping faces to hold the armrest without scratching it. The hook and tray could be a single moulded or 3D-printed part.",
+  "art": "art.jpg",
+  "drawing": "drawing.svg",
+  "created": "2026-12-26T22:56:01.117Z",
+  "updated": "2026-12-28T13:19:44.843Z"
+}
