@@ -282,6 +282,19 @@ a{ color:inherit; }
 .concept-files{ display: inline-block; margin-top: 18px; font-size: 13.5px; text-underline-offset: 4px; }
 .concept-files:focus-visible{ outline: 2px solid var(--brick); outline-offset: 3px; }
 
+/* the newest revision of a concept: the one somebody could make */
+.revision{ display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
+.revision > :is(img, div){ flex: 1 1 280px; min-width: 0; }
+.revision img{ width: 100%; height: auto; align-self: flex-start; border: 1px solid var(--line); }
+.revision h4{ flex: 1 0 100%; margin: 0 0 6px; font: inherit; font-size: 19px; font-weight: 600; }
+.revision h5{ margin: 16px 0 4px; font: inherit; font-weight: 600; }
+.revision p{ margin: 14px 0 0; }
+.revision div > p:first-child{ margin-top: 0; }
+.revision ul{ margin: 0; padding-left: 1.2em; }
+.revision li{ margin: 4px 0; overflow-wrap: anywhere; }
+.revision a{ text-underline-offset: 3px; }
+.revision a:focus-visible{ outline: 2px solid var(--brick); outline-offset: 3px; }
+
 /* empty state — no concepts filed yet */
 .no-concepts{
   border: 1px dashed var(--steel-soft);
