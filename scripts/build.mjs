@@ -286,6 +286,7 @@ function pageShell({ prefix, title, tally, backLink, body }) {
       <img class="mpl-mark" src="${prefix}assets/img/mpl-mark.svg" alt="Maker Project Lab">
       <div class="word">Maker Project Lab<br>Barcelona field archive</div>
     </div>
+    <p class="license">Free to reuse with credit: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. <a href="${REPO_URL}#license">How to credit</a></p>
     ${backLink}
   </div>
 </div>
