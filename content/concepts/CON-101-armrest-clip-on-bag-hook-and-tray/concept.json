@@ -9,6 +9,116 @@
   "materials": "Bent spring steel or a flexible plastic such as nylon for the clip, with rubber or felt padding on the gripping faces to hold the armrest without scratching it. The hook and tray could be a single moulded or 3D-printed part.",
   "art": "art.jpg",
   "drawing": "drawing.svg",
+  "revs": [
+    {
+      "letter": "B",
+      "folder": "rev-b",
+      "made": "2026-12-28T15:46:48.376Z",
+      "summary": "A design proposal for a small table and bag hook that clips onto the armrest of a park chair. The tray would be flat with no rim, so a slim can, a wide bottle or a glass could all stand on it. A backpack's top loop would hang from the hook outside, off the ground.",
+      "changed": [
+        "The tray is a flat sheet with no rim, so any base up to 90 mm wide stands fully on it.",
+        "A cork sheet on top does the gripping that the rim did.",
+        "The clip and bag hook are one 3D-printed part instead of folded spring steel with a molded hook.",
+        "The loose leveling wedge is gone. Its 15° slope is built into the clip, which comes in a right-arm and a left-arm version."
+      ],
+      "parts": [
+        {
+          "name": "Clip with bag hook",
+          "how": "3D print",
+          "qty": 1,
+          "material": "PETG or ASA",
+          "note": "Print the one for your arm of the chair, right or left as you sit. It prints standing on its back end with no supports. Use 4 walls and 40% infill or more",
+          "files": [
+            "files/clip-right-arm.stl",
+            "files/clip-left-arm.stl"
+          ]
+        },
+        {
+          "name": "Tray, cut",
+          "how": "laser cut",
+          "qty": 1,
+          "material": "6 mm birch plywood",
+          "note": "Countersink the four holes by hand and oil or varnish it. You need only one tray, cut or printed",
+          "files": [
+            "files/tray-6mm.dxf",
+            "files/tray-6mm.svg"
+          ]
+        },
+        {
+          "name": "Tray, printed",
+          "how": "3D print",
+          "qty": 1,
+          "material": "PETG or ASA",
+          "note": "Instead of the plywood one. The screw holes are already countersunk",
+          "files": [
+            "files/tray-printed.stl"
+          ]
+        },
+        {
+          "name": "Tray top",
+          "how": "laser cut",
+          "qty": 1,
+          "material": "2 mm cork sheet",
+          "note": "Scissors work too. Glue it on after the screws are in",
+          "files": [
+            "files/cork-2mm.dxf",
+            "files/cork-2mm.svg"
+          ]
+        },
+        {
+          "name": "Rubber strip",
+          "how": "buy",
+          "qty": 1,
+          "material": "2 mm self-adhesive rubber, 50 × 40 mm",
+          "note": "",
+          "files": []
+        },
+        {
+          "name": "Wood screws",
+          "how": "buy",
+          "qty": 4,
+          "material": "3.5 × 12 mm, countersunk",
+          "note": "",
+          "files": []
+        }
+      ],
+      "assemble": [
+        "Print the fit test and slide it over the armrest. It should click past the outer edge and pull off by hand.",
+        "Stick the rubber strip inside the clip, under the top.",
+        "Screw the tray to the sloped top of the clip, with the hook sticking out past the tray's edge.",
+        "Glue the cork over the screws.",
+        "Clip it on near the middle of the armrest, thick end to the back, and slide it until the tray is level."
+      ],
+      "open": [
+        "The armrest's thickness, 8 mm, is scaled off the maker's drawing. If the fit test is loose or tight, change BAR_T in build_model.py.",
+        "Nobody has hung a bag on it yet. Try it with a light one first.",
+        "How well a tall, full bottle stands on cork without a rim when the armrest gets bumped.",
+        "Whether the tray, which reaches 25 mm past the armrest on the sitter's side, gets in the way of an elbow."
+      ],
+      "goesOn": "Slide it flat over the armrest from the sitter's side until it clicks past the outer edge. Pull it back toward you to remove.",
+      "stays": "The lower jaw presses up against the armrest, rubber stops it creeping downhill, and a small bump behind the outer edge stops it sliding back.",
+      "sizes": {
+        "files/clip-left-arm.stl": "111 × 40 × 40 mm, up to 89 g",
+        "files/clip-right-arm.stl": "111 × 40 × 40 mm, up to 89 g",
+        "files/cork-2mm.dxf": "90 × 100 mm",
+        "files/fit-test.stl": "78 × 23 × 10 mm, up to 13 g",
+        "files/tray-6mm.dxf": "90 × 100 mm",
+        "files/tray-printed.stl": "90 × 100 × 6 mm, up to 67 g"
+      },
+      "files": [
+        "files/clip-left-arm.stl",
+        "files/clip-right-arm.stl",
+        "files/cork-2mm.dxf",
+        "files/cork-2mm.svg",
+        "files/fit-test.stl",
+        "files/model.step",
+        "files/tray-6mm.dxf",
+        "files/tray-6mm.svg",
+        "files/tray-printed.stl"
+      ],
+      "picture": "view.png"
+    }
+  ],
   "created": "2026-12-26T22:56:01.117Z",
-  "updated": "2026-12-28T13:19:44.843Z"
+  "updated": "2026-12-28T19:49:21.975Z"
 }
