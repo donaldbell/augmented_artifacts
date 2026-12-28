@@ -395,8 +395,9 @@ a{ color:inherit; }
 }
 
 @media (max-width: 860px){
-  .hero{ grid-template-columns: 1fr; gap:28px; padding: 34px 0 24px; }
+  .hero{ grid-template-columns: minmax(0, 1fr); gap:28px; padding: 34px 0 24px; }
   .hero-right h1{ font-size: 32px; }
+  .hero-right{ overflow-wrap:anywhere; } /* long web addresses in the notes */
   .tree{ display:none; }
   .concept-card::before{ display:none; }
   .wrap{ padding: 0 20px; }
