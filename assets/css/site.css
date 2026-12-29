@@ -366,9 +366,14 @@ a{ color:inherit; }
   border-top: 2px solid var(--ink);
   padding: 26px 0 60px;
   display:flex;
+  flex-wrap:wrap;
+  gap: 18px 28px;
   justify-content:space-between;
   align-items:center;
 }
+.foot .license{ margin:0; font-size:13px; line-height:1.5; }
+.foot .license a{ text-underline-offset:3px; }
+.foot .license a:focus-visible{ outline:2px solid var(--brick); outline-offset:3px; }
 .foot .stampline{ display:flex; align-items:center; gap:12px; }
 .foot .stampline .mpl-mark{ height: 28px; width:auto; display:block; }
 .foot .word{
@@ -390,8 +395,9 @@ a{ color:inherit; }
 }
 
 @media (max-width: 860px){
-  .hero{ grid-template-columns: 1fr; gap:28px; padding: 34px 0 24px; }
+  .hero{ grid-template-columns: minmax(0, 1fr); gap:28px; padding: 34px 0 24px; }
   .hero-right h1{ font-size: 32px; }
+  .hero-right{ overflow-wrap:anywhere; } /* long web addresses in the notes */
   .tree{ display:none; }
   .concept-card::before{ display:none; }
   .wrap{ padding: 0 20px; }
