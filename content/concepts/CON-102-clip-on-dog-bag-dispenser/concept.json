@@ -9,6 +9,127 @@
   "materials": "Laser-cut plywood, or cut and folded aluminium sheet.",
   "art": "art.jpg",
   "drawing": "drawing.svg",
+  "revs": [
+    {
+      "letter": "B",
+      "folder": "rev-b",
+      "made": "2026-12-30T07:44:57.751Z",
+      "summary": "A small charcoal box for a roll of dog waste bags that would hang under the bin's cigarette plate. A flat band would pass through the plate's loop and hold the box up. Bags would pull out through a bright green slot facing the street. It would be 3D printed, with thin walls and rounded bends like folded sheet metal.",
+      "changed": [
+        "Everything is now 3D printed without supports, instead of cut and folded from aluminum.",
+        "It still looks like folded sheet: 3 mm walls, rounded bends, a shadow line where the back sheet meets the box, and small round holes at the fold corners.",
+        "The band and hidden key are now one strip, 4 mm thick, because it takes fewer parts and its layers can follow the bends.",
+        "The box's back wall now stands up behind the plate and holds the far end of the band, so that wall prints flat and strong.",
+        "The door hooks into a slot in the bottom and closes with one ordinary screw, so there is no hinge or special lock to buy.",
+        "The green slot is now one piece that clicks into the box, with softened edges so bags don't snag.",
+        "The rubber moved from above the plate's bottom strip to below it, so the band slides in easily.",
+        "Two drain holes in the bottom let rain out."
+      ],
+      "parts": [
+        {
+          "name": "Box",
+          "how": "3D print",
+          "qty": 1,
+          "material": "PETG or ASA, charcoal",
+          "note": "Print on its back wall, open end up, as the file lies. No supports, 4 walls.",
+          "files": [
+            "files/box.stl"
+          ]
+        },
+        {
+          "name": "Band",
+          "how": "3D print",
+          "qty": 1,
+          "material": "PETG or ASA, charcoal",
+          "note": "Print on its edge, as the file lies, so the layers follow the bends. Solid, no supports.",
+          "files": [
+            "files/band.stl"
+          ]
+        },
+        {
+          "name": "Door",
+          "how": "3D print",
+          "qty": 1,
+          "material": "PETG or ASA, charcoal",
+          "note": "Print standing on its edge, as the file lies, with a 5 mm brim to keep it steady. No supports.",
+          "files": [
+            "files/door.stl"
+          ]
+        },
+        {
+          "name": "Green slot",
+          "how": "3D print",
+          "qty": 1,
+          "material": "PETG or ASA, bright green",
+          "note": "Print face down, as the file lies. No supports.",
+          "files": [
+            "files/green-slot.stl"
+          ]
+        },
+        {
+          "name": "Rubber strip",
+          "how": "buy",
+          "qty": 1,
+          "material": "Self-adhesive rubber, 2 mm thick",
+          "note": "Cut to 58 x 22 mm. Leave it off if the plate is thicker than about 3.5 mm.",
+          "files": []
+        },
+        {
+          "name": "Screw",
+          "how": "buy",
+          "qty": 1,
+          "material": "Stainless steel",
+          "note": "M4 x 16 mm button head, turned with a 2.5 mm hex key.",
+          "files": []
+        },
+        {
+          "name": "Nut",
+          "how": "buy",
+          "qty": 1,
+          "material": "Stainless steel",
+          "note": "Ordinary M4 hex nut, 7 mm across.",
+          "files": []
+        }
+      ],
+      "assemble": [
+        "Print the fit test and slide it onto the plate's bottom strip from the front.",
+        "Push the green slot into the box from outside until it clicks.",
+        "Stick the rubber on the sloping roof, between the back wall and the notch.",
+        "Slide the nut into its slot inside the box, near the front.",
+        "Hold the box up under the plate, with its tall back wall behind the plate.",
+        "Slide the band in from the front: long arm through the loop and into the back wall, short arm under the roof.",
+        "Drop in a roll of bags and feed the first one out through the green slot.",
+        "Hook the door's lip into the slot in the bottom, swing the door shut and tighten the screw."
+      ],
+      "open": [
+        "The plate is taken as 60 mm front to back, with room for 64 mm. The band and back wall pass just beyond its two ends, so a longer plate would not fit.",
+        "The plate's thickness, slope and distance from the post are scaled off photos, so the grip may be loose or tight. The fit test shows which.",
+        "The box and band have never been tried on a real bin, and nobody knows how hard a pull on a stuck bag they take.",
+        "Bag rolls vary. This has room for one about 36 mm across and 65 mm long, and how cleanly bags pull through the slot is untried.",
+        "The box's top corner sits just below and outside the spot where cigarettes are put out, and hot ash could mark or melt the plastic.",
+        "The box covers a round hole in the post below the plate, and nobody knows yet if the cleaning crew uses it.",
+        "One hex key opens the door, so it won't stop someone determined to take the bags."
+      ],
+      "goesOn": "Hold the box under the plate, slide the band through the loop, hook in the door and tighten one screw. Reverse to remove.",
+      "stays": "The band rests on the plate's bottom strip and holds the box at both ends. The post stops it tipping back, and the closed door keeps the band in.",
+      "sizes": {
+        "files/band.stl": "17 × 76 × 16 mm, up to 9 g",
+        "files/box.stl": "45 × 83 × 74 mm, up to 68 g",
+        "files/door.stl": "78 × 19 × 45 mm, up to 15 g",
+        "files/fit-test.stl": "17 × 76 × 10 mm, up to 7 g",
+        "files/green-slot.stl": "17 × 65 × 7 mm, up to 4 g"
+      },
+      "files": [
+        "files/band.stl",
+        "files/box.stl",
+        "files/door.stl",
+        "files/fit-test.stl",
+        "files/green-slot.stl",
+        "files/model.step"
+      ],
+      "picture": "view.png"
+    }
+  ],
   "created": "2026-12-30T04:26:57.539Z",
-  "updated": "2026-12-30T07:19:39.893Z"
+  "updated": "2026-12-30T07:56:14.307Z"
 }
