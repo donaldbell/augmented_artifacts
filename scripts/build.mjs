@@ -427,6 +427,13 @@ function renderArchiveCard(specimen, index) {
     </a>`;
 }
 
+// The home page leads with the latest work: specimens in order of their most recently updated concept.
+// Those with no concepts yet come after, newest in the catalogue first.
+function latestWorkFirst(specimens, conceptsBySpecimen) {
+  const latest = s => Math.max(0, ...(conceptsBySpecimen.get(s.id) || []).map(c => Date.parse(c.updated || c.added) || 0));
+  return [...specimens].sort((a, b) => latest(b) - latest(a) || b.code.localeCompare(a.code, 'en', { numeric: true }));
+}
+
 function renderIndexPage(specimens) {
   const body = `
   <div class="archive-intro">
@@ -492,6 +499,7 @@ async function main() {
       challenge: f['Challenge'] || null,
       blocks: f['Blocks'] || null,
       materials: f['Materials'] || null,
+      added: rec.createdTime,   // Airtable doesn't say when a concept last changed
       art,
     };
     if (!specimenLink) {
@@ -547,7 +555,7 @@ async function main() {
       concepts: (conceptsBySpecimen.get(s.id) || []).map(c => ({ code: c.code, title: c.title || '', idea: (c.idea || '').slice(0, 160), updated: c.updated })),
     };
   }), null, 1)}\n`);
-  await writeFile(path.join(DOCS, 'index.html'), renderIndexPage(specimens));
+  await writeFile(path.join(DOCS, 'index.html'), renderIndexPage(latestWorkFirst(specimens, conceptsBySpecimen)));
   const refs = JSON.parse(await readFile(path.join(ROOT, 'content', 'references.json'), 'utf8'));
   for (const specimen of specimens) {
     const concepts = conceptsBySpecimen.get(specimen.id) || [];
