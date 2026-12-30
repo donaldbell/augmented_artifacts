@@ -39,7 +39,7 @@
   "code": "SPC-023",
   "name": "Paper Recycling Bin",
   "neighborhood": "Sants",
-  "measurements": "1766cm W, 1668cm H, 1520cm D",
+  "measurements": "1880 mm W, 1680 mm H, 1520 mm D",
   "materials": "HDPE plastic, metal reinforcement on sides for side-loading garbage truck grippers, models for general waste have metal foot pedals and handles for opening lid, rubber flaps covering hole to obscure contents",
   "notes": "https://www.terberg.es/globalassets/ros-roca/catalegs/contenedores/contenedor_cl_icon_esp_rr_25.pdf\nhttps://www.rosroca.es/productos/contenedores/contenedor-carga-lateral-icon/",
   "photo": {
@@ -136,13 +136,20 @@
   "code": "SPC-020",
   "name": "BCN Papelera w/extinguishers (Benito)",
   "neighborhood": "Sants",
-  "measurements": "545 cm width, 440 cm bin OD, 950 cm height, 520 cm bin height",
+  "measurements": "545 mm width, 440 mm bin OD, 950 mm height, 520 mm bin height",
   "materials": "Steel treated treated with Ferrus, a protective process that guarantees high resistance to corrosion. ",
   "notes": "Product number is PA606B, manufactured by Benito. Fabregas has their own version with round legs, no cigarette wipe on the sides, no embossed BCN shield, and various can capacities. Can can rotate (tip forward) for easy emptying, especially if bag fails or is missing. Benito product page includes detailed PDF of all measurements plus CAD download. https://www.benito.com/en/site-furnishing/homologados-barcelona/bcn-e--PA606B.html",
   "photo": {
    "id": "attH7cXN3HXn1vrub",
    "path": "assets/images/specimens/reczME6pvLAeVDmso/attH7cXN3HXn1vrub-1600x1600.webp"
   },
-  "concepts": []
+  "concepts": [
+   {
+    "code": "CON-102",
+    "title": "Clip-On Dog Bag Dispenser",
+    "idea": "A dispenser for dog waste bags that attaches to the Benito papelera, encouraging people to pick up after their dogs. It is purpose-built to fit the bin and hang",
+    "updated": "2026-12-30T07:09:16.266Z"
+   }
+  ]
  }
 ]
