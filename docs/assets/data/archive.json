@@ -21,6 +21,34 @@
   ]
  },
  {
+  "id": "recDnpLbnK7gBgWrl",
+  "code": "SPC-022",
+  "name": "Mobile Fence",
+  "neighborhood": "Sants",
+  "measurements": "200 cm model (Ref. 200060): Actual length of 1980 mm equipped with 14 bars \n250 cm model (Ref. 200070): Actual length of 2470 mm equipped with 18 bars ",
+  "materials": "Galvanized metal",
+  "notes": "Often used to block cars from entering streets closed off for community events, parades, carnivals, marathons, or weekend pedestrian takeovers in Gracia and Sants. The barriers are often guarded by staff to enforce the boundary and occasionally allow cars through for delivery or local parking. On one side there is a hook and guide for temporarily linking multiple fences together. Example: https://www.martinmena.es/productos-para/escuelas-colegios-institutos/barrera-ecobarr/",
+  "photo": {
+   "id": "atte8eFYT0tHjFgIj",
+   "path": "assets/images/specimens/recDnpLbnK7gBgWrl/atte8eFYT0tHjFgIj-1600x1200.webp"
+  },
+  "concepts": []
+ },
+ {
+  "id": "recGMg6lCEMSwqipX",
+  "code": "SPC-023",
+  "name": "Paper Recycling Bin",
+  "neighborhood": "Sants",
+  "measurements": "1766cm W, 1668cm H, 1520cm D",
+  "materials": "HDPE plastic, metal reinforcement on sides for side-loading garbage truck grippers, models for general waste have metal foot pedals and handles for opening lid, rubber flaps covering hole to obscure contents",
+  "notes": "https://www.terberg.es/globalassets/ros-roca/catalegs/contenedores/contenedor_cl_icon_esp_rr_25.pdf\nhttps://www.rosroca.es/productos/contenedores/contenedor-carga-lateral-icon/",
+  "photo": {
+   "id": "att1SE8bnuQbMAAXL",
+   "path": "assets/images/specimens/recGMg6lCEMSwqipX/att1SE8bnuQbMAAXL-1600x1200.webp"
+  },
+  "concepts": []
+ },
+ {
   "id": "recPsShBVOlVwHOum",
   "code": "SPC-018",
   "name": "Common Drinking Fountain (Fabregas)",
@@ -73,8 +101,9 @@
    },
    {
     "code": "CON-020",
-    "title": "",
-    "idea": "A Topper with 4 Slots to Hold or Combine Chain"
+    "title": "Chain Topper",
+    "idea": "A Topper with 4 Slots to Hold or Combine Chain",
+    "updated": "2026-12-30T04:21:15.829Z"
    },
    {
     "code": "CON-017",
