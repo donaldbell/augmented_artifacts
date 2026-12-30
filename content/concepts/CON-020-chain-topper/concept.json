@@ -1,0 +1,92 @@
+{
+  "code": "CON-020",
+  "specimen": "SPC-016",
+  "title": "Chain Topper",
+  "idea": "A Topper with 4 Slots to Hold or Combine Chain",
+  "design": "",
+  "challenge": "Create an easily deployable way for communities to block/discourage traffic when needed by placing high visibility chain between two posts. Also useful as a guard chain along a series of posts to discourage people from wandering into the street. Removable cap prevents chain from easily being removed but does allow relatively quick access. Commercial versions of this design already exist. We just mean to produce a DIY version that's easy to replicate and made for Barcelona's specific common bollard dimensions.",
+  "blocks": "Tricky to construct using laser cut techniques, except maybe using a square design and UV/heat resistant plastics.",
+  "materials": "Worth trying a 3D printed version and plastic chain. Resilient version would need to be milled from HDPE or PVC, or cast aluminum. Maybe cast from mycelium in 3D printed molds for lightweight use.",
+  "art": "art.jpg",
+  "revs": [
+    {
+      "letter": "B",
+      "folder": "rev-b",
+      "made": "2026-12-29T06:14:31.491Z",
+      "summary": "A yellow topper that would drop over a Barcelona bollard and hold barrier chain. Four slots each take one link on edge; the next link lies flat inside and can't pull back through. A cap turns to lock over the slots. Springy fins inside the sleeve would grip posts from 85 to 100 mm wide.",
+      "changed": [
+        "Drawn to scale for the first time, as two 3D printed parts with no screws or glue.",
+        "The slots are 10.5 mm wide and open at the top, so ordinary plastic chain up to 8 mm thick drops in at any link.",
+        "The cap comes off, so chain goes in quickly, and it locks with a lift and a small turn so chain can't jump out.",
+        "Four springy fins inside the sleeve take up the difference between narrow and wide posts.",
+        "A cone inside rests on the post's top edge and centers the topper, whatever the post's width.",
+        "The sleeve is wider than in the picture, to leave room for the fins on a 100 mm post.",
+        "The dome is now a flat top with a sloped edge, so the cap prints without supports."
+      ],
+      "parts": [
+        {
+          "name": "Topper",
+          "how": "3D print",
+          "qty": 1,
+          "material": "Yellow PETG or ASA, about 315 g",
+          "note": "Print standing on the wide open end, as the file lies, with no supports. Use 4 walls. Layers follow the curl of the fins. One topper per post.",
+          "files": [
+            "files/topper.stl"
+          ]
+        },
+        {
+          "name": "Cap",
+          "how": "3D print",
+          "qty": 1,
+          "material": "Yellow PETG or ASA, about 50 g",
+          "note": "Print upside down on its flat top, as the file lies, with no supports.",
+          "files": [
+            "files/cap.stl"
+          ]
+        },
+        {
+          "name": "Plastic barrier chain",
+          "how": "buy",
+          "qty": 1,
+          "material": "Plastic, 6 or 8 mm thick, in a bright color",
+          "note": "Buy it a little longer than the gap between the posts, so it hangs in a gentle curve. Links up to 34 mm wide fit under the cap.",
+          "files": []
+        }
+      ],
+      "assemble": [
+        "Push a topper down onto each post until it stops.",
+        "Turn it so a slot faces the next post.",
+        "Drop a link on edge into the slot, with the next link lying flat inside the head.",
+        "Do the same at the other post, picking the link that gives the sag you want.",
+        "Set the cap on with its four lugs in the slots.",
+        "Lift the cap slightly and turn it clockwise until it drops and its notches line up with the slots.",
+        "To open it, lift the cap slightly and turn it back."
+      ],
+      "open": [
+        "Post width is rough: 85 to 100 mm on the street. The fins are drawn for that whole range, but a 100 mm post would be a stiff push. Print the fit test first.",
+        "Chain link sizes differ between makers. Chain thicker than 8 mm won't fit the slots.",
+        "Two chain ends should fit in the head with room to spare. Four ends of 8 mm chain would be a tight pile.",
+        "How hard a pull the topper takes before it tips or lifts off is untested. It is meant for hanging chain, not for leaning or sitting on.",
+        "A chain across a street can catch people on bikes or on foot, above all at night. Bright chain and something reflective would help, and it may need the city's permission.",
+        "The cap lock stops chain jumping out, but anyone who knows the trick can open it.",
+        "How long the fins keep their spring in summer sun is unknown."
+      ],
+      "goesOn": "Set it over the post and push down until it stops. To remove it, unhook the chain and pull straight up with both hands.",
+      "stays": "The cone sits on the post's top edge, the sleeve reaches 108 mm down, and four springy fins press on the sides.",
+      "sizes": {
+        "files/cap.stl": "88 × 88 × 22 mm, up to 51 g",
+        "files/fit-test.stl": "117 × 117 × 10 mm, up to 23 g",
+        "files/topper.stl": "117 × 117 × 170 mm, up to 315 g"
+      },
+      "files": [
+        "files/cap.stl",
+        "files/fit-test.stl",
+        "files/model.step",
+        "files/topper.stl"
+      ],
+      "picture": "view.png"
+    }
+  ],
+  "created": "2026-08-25T21:32:16.000Z",
+  "updated": "2026-12-30T04:21:15.829Z"
+}
