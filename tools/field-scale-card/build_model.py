@@ -1,16 +1,16 @@
-"""Field Scale Card: a wallet-size photo scale with a flush two-colour face, printed face down.
+"""Field Scale Card: a wallet-size photo scale with red, black and white side by side in one printed layer.
 
   python3 build_model.py     needs solidcraft-cli; writes model.sc and files/model.step (readable side up)
-                             and files/black.stl + files/white.stl (face down, readable side on the bed)
+                             and files/red.stl, black.stl, white.stl (face down, readable side on the bed)
 
-The black markings are inlaid in the face: layer 1 holds black and white side by side, the rest is solid white.
+The markings are inlaid in the face: layer 1 holds all the colours, the rest is solid white.
 Origin is the card's lower-left corner, the zero of both scales. All sizes in mm.
 """
 import json, math, os, struct, subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 W, H, R = 85.60, 53.98, 3.18      # ISO/IEC 7810 ID-1, the bank-card outline
-CARD_T, INK_T = 0.8, 0.2          # a bank card is 0.76; the ink is exactly the first printed layer
+CARD_T, INK_T = 0.4, 0.2          # one layer of colour, one of white. 0.8 is about a bank card. Use multiples of 0.2
 TOOTH, SPINE, BAR = 2.6, 0.8, 3.6 # depth of the 1 mm teeth, the line joining them, the 10 mm blocks
 X_END, Y_END = 80, 50             # scale lengths
 MARK, MX, MY = 30.0, 50.6, 17.2   # ArUco size and lower-left corner
@@ -89,41 +89,50 @@ for y in range(20, Y_END + 1, 10): text(str(y), b + 1.2, y, NUM, "left", 0.15, "
 text("10", b + 1.2, b + 1.2, NUM, "left", 0.15)            # shared by both scales
 TX = 15.8                                                  # text column; must end >= 4 mm left of the marker
 # Rows sit midway between the 20/30/40/50 labels, so a label is never read as part of a line of text.
+TITLE_AT = len(cmds)
 text(TITLE[0], TX, 45, 4.4, sp=0.2, v="middle"); text(TITLE[1], TX, 35, 4.4, sp=0.2, v="middle")
+TITLE_END = len(cmds)
 text("TAG", TX, 25, 5.0, sp=0.4, v="middle")               # the marker's size. Lettering under about 4 mm smudged
 text("30 mm", TX, 15.6, 5.0, sp=0.5, v="middle")           # in the first print, and "30" could be read as "80".
 c("sketch.finish")
 
-HERE = os.path.dirname(os.path.abspath(__file__)); FILES = os.path.join(HERE, "files")
-def cli(*a): return subprocess.run(["solidcraft-cli", *a], cwd=HERE, check=True, capture_output=True, text=True).stdout
-def script(fn, cs): json.dump({"commands": cs}, open(os.path.join(HERE, fn), "w"), indent=1); return fn
-def ext(op, **k): return {"command": "solid.extrude", "params": {"sketch": "Ink", "distance": INK_T, "name": "Ink " + op, "operation": op, **k}}
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+def sketch(name, title):                  # the ink sketch with only the title, or everything but the title
+    k = next(i for i, c in enumerate(cmds) if c["params"].get("name") == "Ink")
+    head = {"command": "sketch.create", "params": {**cmds[k]["params"], "name": name}}
+    body = cmds[TITLE_AT:TITLE_END] if title else cmds[k + 1:TITLE_AT] + cmds[TITLE_END:-1]
+    return [head] + body + [{"command": "sketch.finish", "params": {}}]
+def ext(sk, op, **p): return {"command": "solid.extrude", "params": {"sketch": sk, "distance": INK_T, "name": sk + " " + op, "operation": op, **p}}
 
 def face_down(src, dst):
     """Turn the mesh over about the card's vertical centre line (a rotation, so the lettering is not mirrored)."""
     b = open(src, "rb").read(); n = struct.unpack("<I", b[80:84])[0]; out = bytearray(b[:84])
     for i in range(n):
-        v = list(struct.unpack("<12f", b[84 + i * 50:132 + i * 50]))
-        v[0], v[2] = -v[0], -v[2]
+        v = list(struct.unpack("<12f", b[84 + i * 50:132 + i * 50])); v[0], v[2] = -v[0], -v[2]
         for k in (3, 6, 9): v[k], v[k + 2] = W - v[k], CARD_T - v[k + 2]
         out += struct.pack("<12f", *v) + b"\0\0"
     open(dst, "wb").write(out); os.remove(src)
 
+def cli(*a): return subprocess.run(["solidcraft-cli", *a], cwd=HERE, check=True, capture_output=True, text=True).stdout
 def job(kind):
-    pocket, fill = ext("cut", targets=["Card (white)"]), ext("new", body_name="Ink (black)")
-    if kind == "design":
-        d = "model.sc"
-        cli("run", script("design.tmp.json", cmds + [pocket, fill]), "--save", d, "--quiet")
-        bodies = json.loads(cli("eval", "--in", d))["bodies"]
-        paint = [{"command": "appearance.assign", "params": {"bodies": [b["name"] for b in bodies if b["name"].startswith(n)], "color": col}} for n, col in (("Card", "#f4f4f0"), ("Ink", "#151515"))]
-        cli("run", script("colours.tmp.json", paint), "--in", d, "--save", d, "--out", "files/model.step", "--quiet")
-        for t in ("design.tmp.json", "colours.tmp.json"): os.remove(os.path.join(HERE, t))
-        return "volume, white + black: %.2f + %.2f mm3" % tuple(sum(b["volume_mm3"] for b in bodies if b["name"].startswith(n)) for n in ("Card", "Ink"))
-    steps = cmds + [pocket] if kind == "white" else [c for c in cmds if c["params"].get("name") != "Base" and c["command"] != "appearance.assign"] + [fill]
-    f = os.path.join(HERE, kind + ".tmp.json"); json.dump({"commands": steps}, open(f, "w"))
-    cli("run", f, "--out", kind + ".tmp.stl", "--quiet"); os.remove(f)
-    face_down(os.path.join(HERE, kind + ".tmp.stl"), os.path.join(FILES, kind + ".stl"))
-    return "files/" + kind + ".stl"
+    def script(steps): json.dump({"commands": steps}, open(os.path.join(HERE, kind + ".tmp.json"), "w")); return kind + ".tmp.json"
+    red, black = sketch("Red", True), sketch("Black", False)
+    if kind == "red": steps = red + [ext("Red", "new")]
+    elif kind == "black": steps = black + [ext("Black", "new")]
+    else:
+        base = cmds[:next(i for i, c in enumerate(cmds) if c["params"].get("name") == "Ink")]
+        steps = base + red + [ext("Red", "cut", targets=["Card (white)"])] + black + [ext("Black", "cut", targets=["Card (white)"])]
+        if kind == "design":
+            col = lambda b, h: {"command": "appearance.assign", "params": {"bodies": b, "color": h}}
+            steps += [ext("Red", "new", body_name="Red"), ext("Black", "new", body_name="Black")]
+            cli("run", script(steps), "--save", "model.sc", "--quiet")
+            names = [b["name"] for b in json.loads(cli("eval", "--in", "model.sc"))["bodies"]]
+            cli("run", script([col([n for n in names if n.startswith(k)], h) for k, h in (("Card", "#f4f4f0"), ("Red", "#c8281e"), ("Black", "#151515"))]),
+                "--in", "model.sc", "--save", "model.sc", "--out", "files/model.step", "--quiet")
+            os.remove(os.path.join(HERE, "design.tmp.json")); return kind
+    cli("run", script(steps), "--out", kind + ".tmp.stl", "--quiet"); os.remove(os.path.join(HERE, kind + ".tmp.json"))
+    face_down(os.path.join(HERE, kind + ".tmp.stl"), os.path.join(HERE, "files", kind + ".stl")); return kind
 
-with ThreadPoolExecutor() as ex:          # the three builds are independent
-    for r in [ex.submit(job, k) for k in ("design", "white", "black")]: print(r.result())
+if __name__ == "__main__":                # the four builds are independent
+    with ThreadPoolExecutor() as ex: print(*ex.map(job, ("red", "black", "white", "design")))
