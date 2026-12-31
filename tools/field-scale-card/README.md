@@ -2,15 +2,19 @@
 
 A ruler the size of a bank card. Keep it in your wallet and put it next to things when you photograph them, so that people, and AI models like Claude, can work out how big they are.
 
-It's also an example of a neat trick: **a flush two-color 3D print from a printer with one nozzle, using one filament swap.**
+It's also an example of a neat trick: **printing more than one color within a single layer, on a printer with one nozzle, by swapping filament by hand.**
 
-![The card: white, with a black ruler along two edges, lettering and a square marker](model.png)
+![Two printed cards. The top one has raised black markings, the bottom one has flush markings](printed.jpg)
 
-> **Status:** checked in the slicer and in simulated photos. No printed card has been measured yet, so check yours with calipers.
+*Printed on a Prusa MK4S. Top: an earlier version with raised markings, swapped between layers. Bottom: this version, with black and white in the same layer.*
 
-## The two-color trick
+> **Status:** printed, and it works. OpenCV found the marker in this photo, and measured against that marker, the ruler's bars are within about 0.5 mm of where they should be. The smallest lettering came out smudged: "30 mm" can look like "80 mm". The marker and the rulers are what to trust. Nobody has checked a card with calipers yet, so measure yours.
 
-Two-color prints on a single-nozzle printer usually change color *between* layers. That leaves the second color raised, where it can snag and peel, or sunk, where it collects dirt. Here both colors share the first layer, so the face is flat.
+## The trick: several colors in one layer
+
+A filament swap on a single-nozzle printer usually happens *between* layers, so each layer is all one color. To get a second color on the face, you have to raise it, where it can snag and peel, or sink it, where it collects dirt.
+
+Here the swap happens *partway through* a layer. The printer lays down all the black in layer 1, stops for the swap, then prints the white in the same layer around it. Both colors sit side by side and the face is flat.
 
 ![Three steps: black markings printed on the bed, white printed around them, then solid white on top](how-it-prints.png)
 
@@ -20,11 +24,11 @@ Two-color prints on a single-nozzle printer usually change color *between* layer
 
 The face takes on the texture of the print sheet, and the whole card is 0.8 mm thick. A bank card is 0.76 mm.
 
-People have been doing manual multicolor in [PrusaSlicer](https://forum.prusa3d.com/forum/prusaslicer/manual-multicolor/paged/5/) for years. Keeping all of one color in the first layer is what gets it down to a single swap.
+People have been doing manual multicolor in [PrusaSlicer](https://forum.prusa3d.com/forum/prusaslicer/manual-multicolor/paged/5/) for years. What makes it easy here is keeping the extra color to the first layer only, so there's just one swap, and letting the slicer place it.
 
 ### Use it for your own design
 
-It suits signs, labels, badges, panels and dials: anything flat, with one color on a background.
+It suits signs, labels, badges, panels and dials: anything flat with colored markings.
 
 1. **Model two parts that fit together.** The markings are exactly as thick as your first layer. The body has matching pockets, with no gap between them.
 2. **Turn it face down.** Rotate it, don't mirror it. It will look reversed on the bed, which is right.
@@ -36,14 +40,20 @@ It suits signs, labels, badges, panels and dials: anything flat, with one color 
    ```
    The `if` skips the swap at the very start. `M600` is the filament change command on Prusa printers. Others may use a different one.
 5. **Turn off the wipe tower** in Print Settings. The swap has its own purge.
-6. **Remove the leftover tool command.** PrusaSlicer also writes `T1`, which means "use tool 1", and a single-nozzle printer has no such tool. In the G-code substitutions, find `^T1$` as a regular expression and replace it with `; T1 removed`.
+6. **Remove the leftover tool commands.** PrusaSlicer also writes `T1`, which means "use tool 1", and a single-nozzle printer has no such tool. In the G-code substitutions, find `^T[1-9]$` as a regular expression and replace it with `; tool change removed`.
 7. **Check before printing.** Open the G-code in a text editor. After the settings at the top there should be one line that starts with `M600`, before the second `;Z:` line, and none that start with `T1`.
 
-Good to know:
+### More than two colors
+
+The same setup takes more colors. Make each color its own part, give each one its own extruder number, and give the body the last number. If all the colored parts are one layer thick, you need **one swap fewer than the number of colors**: three colors take two swaps, all in layer 1.
+
+A three-color version of this card slices that way, with both swaps in layer 1. It hasn't been printed.
+
+### Good to know
 
 - Use the same kind of plastic for both colors, so they bond and run at the same temperature.
-- One layer of black over white may look slightly gray. A thicker inlay is darker, but each extra layer of it needs more swaps.
-- Lines and gaps about 1 mm wide come out clean in the slicer with a 0.4 mm nozzle. The lettering here is 3.4 mm tall or more, in bold.
+- One 0.2 mm layer of black is enough to look solid black over white, as the photo shows. Lighter colors may need more, and each extra layer of inlay needs more swaps.
+- With a 0.4 mm nozzle, the 1 mm teeth and the 4.4 mm bold capitals printed clearly. The 3.4 mm lettering smudged, so go bigger than that.
 
 ## Print the card
 
@@ -86,7 +96,7 @@ In 320 simulated photos, tilted up to 60°, with blur and noise, OpenCV found th
 | 150 pixels | 1 to 4% |
 | 80 pixels | 10 to 44%: too small to use |
 
-Real photos add lens distortion and uneven light, so expect somewhat worse.
+Real photos add lens distortion and uneven light, so expect somewhat worse. The photo at the top is the only real one tested so far.
 
 ## Change it
 
