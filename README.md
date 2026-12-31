@@ -5,6 +5,7 @@ Barcelona's street furniture, photographed and documented, with ideas for remova
 - **Specimens** are the real objects: benches, bollards, fountains and utility boxes.
 - **Concepts** are design proposals for them. Each has a folder in [`content/concepts`](content/concepts), with 3D models and files to print or cut when there are any.
 - **Field notes**, with their sources, are in [`content/deep-dives`](content/deep-dives).
+- **Tools** for documenting things are in [`tools`](tools). The first is the [Field Scale Card](tools/field-scale-card), a wallet-size ruler for photos, and a way to print several colors in a single layer by swapping filament by hand.
 
 ## License
 
