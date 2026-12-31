@@ -94,7 +94,7 @@ In 320 simulated photos, tilted up to 60°, with blur and noise, OpenCV found th
 | --- | --- |
 | 300 pixels or more | about 1% or less |
 | 150 pixels | 1 to 4% |
-| 80 pixels | 10 to 44%: too small to use |
+| 80 pixels | roughly 10 to 60%: too small to use |
 
 Real photos add lens distortion and uneven light, so expect somewhat worse. The photo at the top is the only real one tested so far.
 
