@@ -90,8 +90,8 @@ text("10", b + 1.2, b + 1.2, NUM, "left", 0.15)            # shared by both scal
 TX = 15.8                                                  # text column; must end >= 4 mm left of the marker
 # Rows sit midway between the 20/30/40/50 labels, so a label is never read as part of a line of text.
 text(TITLE[0], TX, 45, 4.4, sp=0.2, v="middle"); text(TITLE[1], TX, 35, 4.4, sp=0.2, v="middle")
-text("85.6 x 54 mm", TX, 25, 3.4, sp=0.1, v="middle")      # card
-text("TAG 30 mm", TX, 15.4, 3.4, sp=0.2, v="middle")       # marker
+text("TAG", TX, 25, 5.0, sp=0.4, v="middle")               # the marker's size. Lettering under about 4 mm smudged
+text("30 mm", TX, 15.6, 5.0, sp=0.5, v="middle")           # in the first print, and "30" could be read as "80".
 c("sketch.finish")
 
 HERE = os.path.dirname(os.path.abspath(__file__)); FILES = os.path.join(HERE, "files")

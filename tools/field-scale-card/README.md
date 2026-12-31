@@ -6,9 +6,9 @@ It's also an example of a neat trick: **printing more than one color within a si
 
 ![Two printed cards. The top one has raised black markings, the bottom one has flush markings](printed.jpg)
 
-*Printed on a Prusa MK4S. Top: an earlier version with raised markings, swapped between layers. Bottom: this version, with black and white in the same layer.*
+*Printed on a Prusa MK4S. Top: an earlier version with raised markings, swapped between layers. Bottom: black and white in the same layer. The lettering has been made bigger since this photo.*
 
-> **Status:** printed, and it works. OpenCV found the marker in this photo, and measured against that marker, the ruler's bars are within about 0.5 mm of where they should be. The smallest lettering came out smudged: "30 mm" can look like "80 mm". The marker and the rulers are what to trust. Nobody has checked a card with calipers yet, so measure yours.
+> **Status:** printed, and it works. OpenCV found the marker in this photo, and measured against that marker, the ruler's bars are within about 0.5 mm of where they should be. The smallest lettering smudged, so "30 mm" could look like "80 mm". The files here have bigger lettering to fix that, and that change hasn't been printed yet. Nobody has checked a card with calipers either, so measure yours.
 
 ## The trick: several colors in one layer
 
@@ -53,11 +53,11 @@ A three-color version of this card slices that way, with both swaps in layer 1. 
 
 - Use the same kind of plastic for both colors, so they bond and run at the same temperature.
 - One 0.2 mm layer of black is enough to look solid black over white, as the photo shows. Lighter colors may need more, and each extra layer of inlay needs more swaps.
-- With a 0.4 mm nozzle, the 1 mm teeth and the 4.4 mm bold capitals printed clearly. The 3.4 mm lettering smudged, so go bigger than that.
+- With a 0.4 mm nozzle, the 1 mm teeth and the 4.4 mm bold capitals printed clearly. The 3.4 mm lettering smudged, so it's now 5 mm.
 
 ## Print the card
 
-For a **Prusa MK4S with the 0.4 mm high-flow nozzle, in PLA**. About 13 minutes plus the swap, and 5 g of plastic.
+For a **Prusa MK4S with the 0.4 mm high-flow nozzle, in PLA**. About 12 minutes plus the swap, and 5 g of plastic.
 
 1. Copy [field-scale-card-mk4s-pla.gcode](files/field-scale-card-mk4s-pla.gcode) to the printer's USB drive.
 2. Load **black** and start the print.
@@ -86,7 +86,7 @@ A textured or satin sheet gives a matte face with less glare. PLA is stiff and c
 - **Outline:** 85.60 × 53.98 mm, the standard bank-card size.
 - **Rulers:** 80 mm and 50 mm, from the bottom-left corner. The bars are 10 mm. From 10 mm on, the fine teeth mark every millimeter.
 - **Marker:** a 30 mm [ArUco](https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html) square (`DICT_4X4_50`, ID 23). Software such as OpenCV can find it, correct for the camera angle and calculate sizes.
-- **Its own size in words,** so a photo explains itself.
+- **The marker's size in words,** "TAG 30 mm", so a photo explains itself.
 
 In 320 simulated photos, tilted up to 60°, with blur and noise, OpenCV found the marker every time. The card's size in the photo made the difference to measuring a 140 × 90 mm object:
 
