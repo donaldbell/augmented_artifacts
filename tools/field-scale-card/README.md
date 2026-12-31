@@ -8,7 +8,7 @@ It's also an example of a neat trick: **printing several colors within a single 
 
 *Printed on a Prusa MK4S. Red, black and white are all in the same 0.2 mm layer.*
 
-> **Status:** printed, and it works. On this card the 0 of the lower "50" came loose while printing, which also left a small bump on the back. See [If something comes loose](#if-something-comes-loose). Nobody has checked a card with calipers yet, so measure yours.
+> **Status:** printed, and it works. On this card the 0 of the lower "50" came loose while printing, which also left a small bump on the back. See [If something comes loose](#if-something-comes-loose). The marker measures 30.00 mm with calipers, as designed. Printers vary, so measure yours too.
 
 ## The trick: several colors in one layer
 
@@ -110,6 +110,10 @@ The numbers beside the rulers are the smallest separate shapes, so they're the l
 This is the photo from the top of the page after OpenCV found the marker and flattened the picture. Measured against the marker, the bars along the bottom are within 0.3 mm of where they should be, and the ones up the side within 0.8 mm.
 
 ![The same card, flattened so it looks as if it was photographed from straight above](flattened.jpg)
+
+That only works if the marker itself is the right size. On this card, calipers lined up with its edges read 30.00 mm along the card's long side. The short side hasn't been measured.
+
+![Digital calipers lined up with the edges of the marker, reading 30.00 mm](calipers.jpg)
 
 In 320 simulated photos, tilted up to 60°, with blur and noise, OpenCV found the marker every time. The card's size in the photo made the difference to measuring a 140 × 90 mm object:
 
