@@ -41,7 +41,7 @@ It suits signs, labels, badges, panels and dials: anything flat with colored mar
 
 After a swap, the printer goes back to where it paused. If that's on top of your print, leftover filament drips right there. An earlier version did exactly that: it paused on the last red letter and dropped a black blob on it.
 
-So move to an empty part of the bed first, and purge and wipe there. This goes in *Tool change G-code*, under Custom G-code in Printer Settings:
+So move to an empty part of the bed first, and purge and wipe there. The purge line catches the first plastic out of the nozzle, with any strings, bits of the last color or partial clogs, before it reaches the print. The card in the photo had one after each swap, on top of the printer's usual one at the start, and came out much cleaner. Other settings changed at the same time, so the purge lines may not deserve all the credit. This goes in *Tool change G-code*, under Custom G-code in Printer Settings:
 
 ```
 {if previous_extruder>=0}; swap color, away from the print
