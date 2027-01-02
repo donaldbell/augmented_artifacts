@@ -46,12 +46,12 @@ async function start(root) {
   model = build(THREE, mat); const { object, floor, sizes, pair, photo } = model; scene.add(object);
   let twin = null; if (pair) { twin = object.clone(); twin.position.set(...pair.step); twin.visible = false; scene.add(twin); }
 
-  const ground = new THREE.PlaneGeometry(9000, 9000).rotateX(-Math.PI / 2), shade = new THREE.Mesh(ground, new THREE.ShadowMaterial({ opacity: 0.22 })); shade.position.y = floor; shade.receiveShadow = true; scene.add(shade);
+  const ground = new THREE.PlaneGeometry(9000, 9000).rotateX(-Math.PI / 2), shade = new THREE.Mesh(ground, new THREE.ShadowMaterial({ opacity: 0.22, depthWrite: false })); shade.position.y = floor; shade.receiveShadow = true; scene.add(shade);
   // A 100 mm floor grid that fades out
   const grid = new THREE.Mesh(ground, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ink: { value: INK }, mid: { value: new THREE.Vector2() } },
     vertexShader: 'varying vec2 p; void main() { p = (modelMatrix * vec4(position, 1.)).xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
     fragmentShader: 'varying vec2 p; uniform vec3 ink; uniform vec2 mid; void main() { vec2 q = p / 100., g = abs(fract(q - .5) - .5) / fwidth(q); float l = 1. - min(min(g.x, g.y), 1.); gl_FragColor = vec4(ink, l * .17 * (1. - smoothstep(500., 1900., length(p - mid)))); }' }));
-  grid.position.y = floor - 1; scene.add(grid);
+  grid.position.y = floor - 1; grid.renderOrder = -1; scene.add(grid);   // always under the shadow, and never hidden by it
 
   // ---------- size lines ----------
   const tags = make('div', { className: 'tags', ariaHidden: 'true' }), line = new THREE.LineBasicMaterial({ color: INK }), over = new THREE.LineBasicMaterial({ color: INK, depthTest: false });
