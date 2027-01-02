@@ -29,7 +29,7 @@
       <div class="eyebrow">Specimen SPC-016</div>
       <h1>Common Barcelona Pylon/Bollard (Fabregas)</h1>
       <div class="meta-row"><div class="chip">Camp d'en Grassot i Gràcia Nova</div><div class="chip">Spotted 17.08.26</div></div>
-      <div class="jump"><a href="#field-notes">Read the field notes</a><a href="#branches">See 5 concepts</a></div>
+      <div class="jump"><a href="#field-notes">Read the field notes</a><a href="#branches">See 6 concepts</a></div>
       <div class="datafields">
         <div class="datafield"><div class="lbl">Materials</div><div class="val">Rust inhibited metal with reflective chrome band</div></div>
         <div class="datafield"><div class="lbl">Measurements</div><div class="val">8.5 cm diameter, 12 cm cap height, 3 cm chrome band height, 79 cm total height</div></div>
@@ -135,7 +135,7 @@
 
   <div class="branch-header" id="branches">
     <h2>Branches</h2>
-    <div class="count">5 concepts filed against this specimen</div>
+    <div class="count">6 concepts filed against this specimen</div>
   </div>
   
   <div class="tree"></div>
@@ -229,6 +229,26 @@
         <div class="field-text">May invite rodents. May be misused as an ashtray.</div>
         <span class="lbl-tag">Materials</span>
         <div class="field-text">laser cut plywood, thin PVA glue</div>
+      </div>
+    </div>
+
+    <div class="concept-card" id="CON-103">
+      <div class="concept-art"><img src="../assets/images/concepts/CON-103/attdd1f51f90a92bc-800x800.webp" srcset="../assets/images/concepts/CON-103/attdd1f51f90a92bc-480x480.webp 480w, ../assets/images/concepts/CON-103/attdd1f51f90a92bc-800x800.webp 800w, ../assets/images/concepts/CON-103/attdd1f51f90a92bc-1200x1200.webp 1200w, ../assets/images/concepts/CON-103/attdd1f51f90a92bc-1568x1568.webp 1568w" sizes="(max-width: 680px) calc(100vw - 42px), 354px" width="800" height="800" alt="Concept art for Bollard LED Ring" loading="lazy"></div>
+      <div class="concept-body">
+        <div class="concept-id">CON-103 &middot; branch of SPC-016</div>
+        <h3>Bollard LED Ring</h3>
+        
+        <span class="lbl-tag signal">Idea</span>
+        <div class="field-text">A ring of 24 lights for the top of a bollard that reacts to people. It glows softly on its own, and a rainbow starts to circle when somebody comes near. Swipe a hand over it and the lights spin like a wheel.</div>
+        <span class="lbl-tag">Design</span>
+        <div class="field-text">A round circuit board, 84 mm across, just under the width of the post. Two distance sensors see a hand or a person within 70 cm. Which one sees the hand first sets the direction of the spin, and the time between them sets the speed. It runs from a rechargeable battery under the board.</div>
+        <span class="lbl-tag alt">Challenge</span>
+        <div class="field-text">Make a street post playful without altering it or wiring anything to the city's power.</div>
+        <span class="lbl-tag">Blocks</span>
+        <div class="field-text">Prototype boards run the lights and sensors, but the design files don't include a cover yet. It would need one that keeps rain out, lets the light through, and holds on to the post. Theft, battery life and permission to put it on city furniture are open too.</div>
+        <span class="lbl-tag">Materials</span>
+        <div class="field-text">Custom circuit board with an ESP32-C3, 24 RGBW LEDs, two VL53L0X distance sensors and an 18650 battery. The firmware, board files and parts lists are open source.</div>
+        <a class="concept-files" href="https://github.com/donaldbell/bollard-led-ring">Everything for CON-103 on GitHub</a>
       </div>
     </div>
   </div>

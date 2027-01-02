@@ -114,6 +114,12 @@
     "code": "CON-016",
     "title": "",
     "idea": "Add an inexpensive, lasercut birdhouse that friction-fits to the top of the pillar. Easy to maintain, easy to remove."
+   },
+   {
+    "code": "CON-103",
+    "title": "Bollard LED Ring",
+    "idea": "A ring of 24 lights for the top of a bollard that reacts to people. It glows softly on its own, and a rainbow starts to circle when somebody comes near. Swipe a",
+    "updated": "2027-01-02T06:07:18.000Z"
    }
   ]
  },
