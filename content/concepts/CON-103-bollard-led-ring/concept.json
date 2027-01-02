@@ -3,12 +3,12 @@
   "specimen": "SPC-016",
   "title": "Bollard LED Ring",
   "idea": "A ring of 24 lights for the top of a bollard that reacts to people. It glows softly on its own, and a rainbow starts to circle when somebody comes near. Swipe a hand over it and the lights spin like a wheel.",
-  "design": "A round circuit board, 84 mm across, just under the width of the post. Two distance sensors see a hand or a person within 70 cm. Which one sees the hand first sets the direction of the spin, and the time between them sets the speed. It runs from a rechargeable battery under the board.",
+  "design": "A round circuit board, 84 mm across, just under the width of the post. Two distance sensors see a hand or a person within 70 cm. Which one sees the hand first sets the direction of the spin, and the time between them sets the speed. It runs from a rechargeable battery under the board. A two-part 3D-printed holder keeps it on the post: a translucent head holds the board and spreads the light, and twists onto a skirt that clips into the post's steel band.",
   "challenge": "Make a street post playful without altering it or wiring anything to the city's power.",
-  "blocks": "Prototype boards run the lights and sensors, but the design files don't include a cover yet. It would need one that keeps rain out, lets the light through, and holds on to the post. Theft, battery life and permission to put it on city furniture are open too.",
-  "materials": "Custom circuit board with an ESP32-C3, 24 RGBW LEDs, two VL53L0X distance sensors and an 18650 battery. The firmware, board files and parts lists are open source.",
-  "art": "art.png",
+  "blocks": "Prototype boards run the lights and sensors. The holder is still being test-printed, and its files aren't in the repository yet. Keeping rain out, theft, battery life and permission to put it on city furniture are all open.",
+  "materials": "Custom circuit board with an ESP32-C3, 24 RGBW LEDs, two VL53L0X distance sensors and an 18650 battery, in a 3D-printed holder. The firmware, board files and parts lists are open source.",
+  "art": "art.jpg",
   "project": "https://github.com/donaldbell/bollard-led-ring",
   "created": "2026-10-01T06:57:57.000Z",
-  "updated": "2027-01-02T06:07:18.000Z"
+  "updated": "2027-01-02T06:37:17.000Z"
 }
