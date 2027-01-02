@@ -295,6 +295,15 @@ a{ color:inherit; }
 .revision a{ text-underline-offset: 3px; }
 .revision a:focus-visible{ outline: 2px solid var(--brick); outline-offset: 3px; }
 
+/* a revision somebody made and tried on the real object */
+.field-test{ margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
+.field-test h4{ margin: 0 0 6px; font: inherit; font-size: 19px; font-weight: 600; }
+.field-test p{ margin: 8px 0 0; max-width: 44rem; }
+.field-test .shots{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px; margin-top: 18px; }
+.field-test figure{ margin: 0; max-width: 480px; }
+.field-test img{ display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.field-test figcaption{ padding-top: 6px; font-size: 13.5px; color: var(--steel); }
+
 /* empty state — no concepts filed yet */
 .no-concepts{
   border: 1px dashed var(--steel-soft);
