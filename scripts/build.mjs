@@ -393,7 +393,26 @@ function renderConceptCard(concept, specimenCode, sizes) {
     </div>`;
 }
 
-function renderSpecimenPage(specimen, concepts, specimenCount, dive) {
+// A specimen with a folder in assets/models/ can be turned around in 3D. The still picture is there first, and stays if the 3D can't run.
+async function readModel(code) {
+  const dir = path.join(ROOT, 'assets', 'models', code);
+  return existsSync(path.join(dir, 'model.js')) ? JSON.parse(await readFile(path.join(dir, 'about.json'), 'utf8')) : null;
+}
+
+function renderModel(code, { alt, note }) {
+  const dir = `../assets/models/${code}`;
+  return `
+  <section class="model" id="in-3d" data-model="${dir}/model.js" aria-labelledby="in-3d-title">
+    <h2 id="in-3d-title">In 3D</h2>
+    <p>${esc(note)}</p>
+    <div class="stage"><img src="${dir}/still.webp" width="1600" height="1000" alt="${esc(alt)}" loading="lazy"></div>
+    <p class="model-say" role="status"></p>
+  </section>
+  <script type="importmap">{"imports":{"three":"../assets/js/vendor/three.module.min.js"}}</script>
+  <script type="module" src="../assets/js/model-viewer.js"></script>`;
+}
+
+function renderSpecimenPage(specimen, concepts, specimenCount, dive, model) {
   // Concept cards share the row, so one card is shown much wider than five.
   const conceptSizes = `(max-width: 680px) calc(100vw - 42px), ${[1122, 546][concepts.length - 1] || 354}px`;
   const [hero] = specimen.photos;
@@ -424,7 +443,7 @@ function renderSpecimenPage(specimen, concepts, specimenCount, dive) {
       <div class="eyebrow">Specimen ${esc(specimen.code)}</div>
       <h1>${esc(specimen.name).replace(/\n/g, '<br>')}</h1>
       <div class="meta-row">${chips}</div>
-      ${dive ? `<div class="jump"><a href="#field-notes">Read the field notes</a>${concepts.length ? `<a href="#branches">See ${concepts.length} concept${concepts.length === 1 ? '' : 's'}</a>` : ''}</div>` : ''}
+      ${dive || model ? `<div class="jump">${model ? '<a href="#in-3d">Turn it around in 3D</a>' : ''}${dive ? '<a href="#field-notes">Read the field notes</a>' : ''}${concepts.length ? `<a href="#branches">See ${concepts.length} concept${concepts.length === 1 ? '' : 's'}</a>` : ''}</div>` : ''}
       <div class="datafields">
         ${datafield('Materials', specimen.existingMaterials)}
         ${datafield('Measurements', specimen.measurements)}
@@ -433,7 +452,7 @@ function renderSpecimenPage(specimen, concepts, specimenCount, dive) {
     </div>
   </div>
 
-  ${dive || ''}
+  ${model ? renderModel(specimen.code, model) : ''}${dive || ''}
 
   <div class="branch-header" id="branches">
     <h2>Branches</h2>
@@ -587,7 +606,7 @@ async function main() {
     path.join(DOCS, 'assets', 'img', 'favicon.svg')
   );
 
-  for (const dir of ['js', 'data']) {
+  for (const dir of ['js', 'data', 'models']) {
     await cp(path.join(ROOT, 'assets', dir), path.join(DOCS, 'assets', dir), { recursive: true });
   }
 
@@ -609,7 +628,7 @@ async function main() {
     const dive = existsSync(divePath)
       ? withReferences(await readFile(divePath, 'utf8'), refs, specimen.code)
       : null;
-    const html = renderSpecimenPage(specimen, concepts, specimens.length, dive);
+    const html = renderSpecimenPage(specimen, concepts, specimens.length, dive, await readModel(specimen.code));
     await writeFile(path.join(DOCS, 'specimens', `${specimen.code}.html`), html);
   }
 
