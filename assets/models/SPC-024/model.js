@@ -1,6 +1,7 @@
 // SPC-024, the plastic pedestrian barrier, measured from two photos with the Field Scale Card.
 // Millimetres: x along the barrier, y up from the underside of its body, z toward someone reading the sign.
 // Widths and heights are good to about 2%. How deep the sign and the slotted webs sit, and their 5 mm walls, are guesses.
+// The back halves of the feet were buried in dirt, so they're assumed to match the front.
 export default function build(THREE, mat) {
 const M={body:mat('#f6b76c'),web:mat('#ee9c50'),sign:mat('#f8c27c',.5),tube:mat('#d9571a'),leg:mat('#e3c6b8',.8),steel:mat('#8a5a3c',.9)};
 // ---- outline functions, millimetres, y up from the underside of the body
@@ -71,7 +72,7 @@ for(const[x,y]of[[-473,744],[473,43]])add(new THREE.CylinderGeometry(7,7,54,20).
 const cyl=(r,y0,y1,x,z=0)=>new THREE.CylinderGeometry(r,r,y1-y0,32).translate(x,(y0+y1)/2,z);
 for(const x of[-310,310]){add(cyl(14,-4,247,x),M.tube);for(const[a,b]of[[48,84],[120,153],[188,219]])add(cyl(17,a,b,x),M.body);
  add(cyl(16.5,11,38,x),M.body);add(cyl(25,-232,-6,x),M.leg);
- const f=new THREE.Shape();f.moveTo(-22,-25);f.lineTo(-22,208);f.absarc(0,208,22,Math.PI,0,true);f.lineTo(22,-25);const hh=new THREE.Path();hh.absarc(0,212,5,0,7);f.holes.push(hh);
+ const f=new THREE.Shape();f.moveTo(-22,-208);f.lineTo(-22,208);f.absarc(0,208,22,Math.PI,0,true);f.lineTo(22,-208);f.absarc(0,-208,22,0,-Math.PI,true);for(const z of[-212,212]){const hh=new THREE.Path();hh.absarc(0,z,5,0,7);f.holes.push(hh)}
  add(new THREE.ExtrudeGeometry(f,{depth:6,bevelEnabled:false}).rotateX(Math.PI/2).translate(x,-229,0),M.steel)}
 // hinges
 const box=(x0,x1,y0,y1,z0,z1)=>new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0).translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
