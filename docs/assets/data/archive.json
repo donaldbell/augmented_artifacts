@@ -21,6 +21,20 @@
   ]
  },
  {
+  "id": "recCY6ITrVQgyTPwj",
+  "code": "SPC-024",
+  "name": "Plastic Pedestrian Barrier",
+  "neighborhood": "Les Corts",
+  "measurements": "Estimated from photos, about ±2%: 1215 mm wide with hinges, 1070 mm body width, 805 mm body height, 1040 mm total height, 50 mm thick, legs 620 mm apart, 50 mm leg diameter, slots 37 x 17 mm spaced 47.5 mm",
+  "materials": "Molded plastic panel, plastic leg sleeves, flat metal feet",
+  "notes": "Found at Jardins de la Maternitat. Freestanding barrier with a solid center panel for a printed sign. This one reads \"Diputació Barcelona, xarxa de municipis\". Pins on one end drop into sockets on the other, so panels link into a chain about every 1150 mm. The slotted frame, the hinge pins (about 25 mm across) and the round legs all look like places to clip, strap or hang something.\n\nSizes were worked out from two photos with the Field Scale Card in view, so check them with calipers before designing a tight fit. The maker is not identified yet. There is embossed lettering on the upper hinge lug.",
+  "photo": {
+   "id": "attEKCdP4S0W8KMFh",
+   "path": "assets/images/specimens/recCY6ITrVQgyTPwj/attEKCdP4S0W8KMFh-1600x1200.webp"
+  },
+  "concepts": []
+ },
+ {
   "id": "recDnpLbnK7gBgWrl",
   "code": "SPC-022",
   "name": "Mobile Fence",
