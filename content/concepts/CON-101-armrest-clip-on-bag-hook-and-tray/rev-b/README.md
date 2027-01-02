@@ -1,6 +1,6 @@
 # Armrest Clip-On Bag Hook and Tray, Rev B
 
-[CON-101](https://donaldbell.github.io/augmented_artifacts/specimens/SPC-017.html#CON-101) in the Field Archive. This is a design proposal: nobody has built or load-tested it yet.
+[CON-101](https://donaldbell.github.io/augmented_artifacts/specimens/SPC-017.html#CON-101) in the Field Archive. This is a design proposal. Rev B was built and tried on the real object on 1 January 2027: [what happened](#field-test). It hasn't been load-tested.
 
 ![The design on the real object, at true size](view.png)
 
@@ -31,10 +31,23 @@ Print [fit-test.stl](files/fit-test.stl) first: a thin slice to try on the real 
 
 **What holds it.** The lower jaw presses up against the armrest, rubber stops it creeping downhill, and a small bump behind the outer edge stops it sliding back.
 
+## Field test
+
+Built and tried on 1 January 2027. This was a try-out, not a load test.
+
+**What was tried.** Assembled it with the printed tray and the cork top, then clipped it to the arm of a park bench and of a park chair. On the bench it carried a drink can and a backpack.
+
+**What we found.** The tray's built-in angle, 15°, is a little too steep near the front end of the arm, which is where a hand naturally rests.
+
+![On a park bench, with a drink can on the tray and a backpack on the hook](test-1.jpg)
+
+![On a park chair, where the tray tips forward](test-2.jpg)
+
+![The parts before assembly: cork top, printed tray, and clip with bag hook](test-3.jpg)
+
 ## Still open
 
 - The armrest's thickness, 8 mm, is scaled off the maker's drawing. If the fit test is loose or tight, change BAR_T in build_model.py.
-- Nobody has hung a bag on it yet. Try it with a light one first.
 - How well a tall, full bottle stands on cork without a rim when the armrest gets bumped.
 - Whether the tray, which reaches 25 mm past the armrest on the sitter's side, gets in the way of an elbow.
 

@@ -17,7 +17,7 @@ A design proposal for a small table and bag hook that would clip onto a park cha
 | Rubber strip | buy | 2 mm self-adhesive rubber, 50 × 40 mm |  |
 | 4 × Wood screws | buy | 3.5 × 12 mm, countersunk |  |
 
-[How to make it, and what's still open](rev-c/README.md). Nobody has built or load-tested it yet.
+[How to make it, and what's still open](rev-c/README.md). Nobody has built or load-tested Rev C yet. Rev B was built and tried on the real object on 1 January 2027: [what happened](rev-b/README.md#field-test).
 
 # Rev A: the quick concept
 

@@ -91,10 +91,29 @@
       ],
       "open": [
         "The armrest's thickness, 8 mm, is scaled off the maker's drawing. If the fit test is loose or tight, change BAR_T in build_model.py.",
-        "Nobody has hung a bag on it yet. Try it with a light one first.",
         "How well a tall, full bottle stands on cork without a rim when the armrest gets bumped.",
         "Whether the tray, which reaches 25 mm past the armrest on the sitter's side, gets in the way of an elbow."
       ],
+      "test": {
+        "date": "2027-01-01",
+        "tried": "Assembled it with the printed tray and the cork top, then clipped it to the arm of a park bench and of a park chair. On the bench it carried a drink can and a backpack.",
+        "found": "The tray's built-in angle, 15°, is a little too steep near the front end of the arm, which is where a hand naturally rests.",
+        "photos": [
+          {
+            "file": "test-1.jpg",
+            "says": "On a park bench, with a drink can on the tray and a backpack on the hook"
+          },
+          {
+            "file": "test-2.jpg",
+            "says": "On a park chair, where the tray tips forward"
+          },
+          {
+            "file": "test-3.jpg",
+            "says": "The parts before assembly: cork top, printed tray, and clip with bag hook"
+          }
+        ],
+        "saved": "2027-01-02T05:45:10.417Z"
+      },
       "goesOn": "Slide it flat over the armrest from the sitter's side until it clicks past the outer edge. Pull it back toward you to remove.",
       "stays": "The lower jaw presses up against the armrest, rubber stops it creeping downhill, and a small bump behind the outer edge stops it sliding back.",
       "sizes": {
@@ -231,5 +250,5 @@
     }
   ],
   "created": "2026-12-26T22:56:01.117Z",
-  "updated": "2027-01-02T05:51:49.829Z"
+  "updated": "2027-01-02T05:54:25.641Z"
 }
