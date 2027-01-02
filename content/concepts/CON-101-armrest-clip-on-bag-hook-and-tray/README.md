@@ -41,7 +41,7 @@ The clamp has to grip a 53 mm wide armrest firmly enough to carry a loaded backp
 
 ## Blocks
 
-The armrest's exact profile and thickness, including the hammered cast iron finish, haven't been confirmed, so the clamp's fit and grip are untested. A heavy bag could pull the clamp off or spill the drink, and the tray's weight limit is unknown.
+Rev B fitted a park bench and a park chair, and held a drink can and a backpack. How much weight it can take, and how it copes with knocks, are still unknown.
 
 ## Materials
 
