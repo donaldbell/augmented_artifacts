@@ -117,8 +117,119 @@
         "files/tray-printed.stl"
       ],
       "picture": "view.png"
+    },
+    {
+      "letter": "C",
+      "folder": "rev-c",
+      "made": "2027-01-02T05:48:35.729Z",
+      "summary": "A design proposal for a small table and bag hook that would clip onto a park chair's armrest, near the front, where the tray would sit level. The tray would be flat with no rim, so a slim can, a wide bottle or a glass could all stand on it. A backpack's top loop would hang from the hook outside.",
+      "changed": [
+        "The tray's built-in angle is 12° instead of 15°, because the Rev B tray tipped forward near the front of the arm.",
+        "The design now sits near the front of the arm, where the maker's drawing shows a slope of 11 to 12°.",
+        "The fit test now has the sloped top, so one small print shows both the fit and the angle.",
+        "The steps now say to clip it near the front of the arm.",
+        "The grip, hook, tray, cork and screw holes keep their Rev B sizes, so the Rev B tray and cork would still screw on."
+      ],
+      "parts": [
+        {
+          "name": "Clip with bag hook",
+          "how": "3D print",
+          "qty": 1,
+          "material": "PETG or ASA",
+          "note": "Print the one for your arm of the chair, right or left as you sit. It is the only part that differs from Rev B. It prints standing on its back end with no supports. Use 4 walls and 40% infill or more",
+          "files": [
+            "files/clip-right-arm.stl",
+            "files/clip-left-arm.stl"
+          ]
+        },
+        {
+          "name": "Tray, cut",
+          "how": "laser cut",
+          "qty": 1,
+          "material": "6 mm birch plywood",
+          "note": "Countersink the four holes by hand and oil or varnish it. You need only one tray, cut or printed, and a Rev B tray fits too",
+          "files": [
+            "files/tray-6mm.dxf",
+            "files/tray-6mm.svg"
+          ]
+        },
+        {
+          "name": "Tray, printed",
+          "how": "3D print",
+          "qty": 1,
+          "material": "PETG or ASA",
+          "note": "Instead of the plywood one. The screw holes are already countersunk. You need only one tray, and a Rev B tray fits too",
+          "files": [
+            "files/tray-printed.stl"
+          ]
+        },
+        {
+          "name": "Tray top",
+          "how": "laser cut",
+          "qty": 1,
+          "material": "2 mm cork sheet",
+          "note": "Scissors work too. Glue it on after the screws are in. A Rev B one fits too",
+          "files": [
+            "files/cork-2mm.dxf",
+            "files/cork-2mm.svg"
+          ]
+        },
+        {
+          "name": "Rubber strip",
+          "how": "buy",
+          "qty": 1,
+          "material": "2 mm self-adhesive rubber, 50 × 40 mm",
+          "note": "",
+          "files": []
+        },
+        {
+          "name": "Wood screws",
+          "how": "buy",
+          "qty": 4,
+          "material": "3.5 × 12 mm, countersunk",
+          "note": "",
+          "files": []
+        }
+      ],
+      "assemble": [
+        "Print the fit test and slide it on near the front of the armrest, just behind the bend, with the tall ends of its two rails to the back. On the left arm, slide it on from the outside.",
+        "It should click past the far edge and pull off by hand. Lay the tray or a phone across the rails: it should look level. Then print the clip for your arm.",
+        "Stick the rubber strip inside the clip, under the top.",
+        "If you are reusing a Rev B tray, peel back its cork and take out the four screws.",
+        "Screw the tray to the sloped top of the clip, with the hook sticking out past the tray's edge.",
+        "Glue the cork over the screws.",
+        "Clip it on near the front of the armrest, just behind the bend, thick end to the back. Slide it a little forward or back until the tray is level."
+      ],
+      "open": [
+        "The 12° comes from the maker's drawing, not from a real chair. If the fit test doesn't look level, change SLOPE in build_model.py.",
+        "How much weight the hook can take. Rev B carried a backpack on a park bench, but its weight wasn't noted.",
+        "How well a tall, full bottle stands on cork without a rim when the armrest gets bumped. Rev B was tried with a drink can.",
+        "Whether the tray gets in the way of a hand or elbow, now that it sits near the front where a hand rests."
+      ],
+      "goesOn": "Slide it flat over the armrest from the sitter's side until it clicks past the outer edge. Pull it back toward you to remove.",
+      "stays": "The lower jaw presses up against the armrest, rubber stops it creeping downhill, and a small bump behind the outer edge stops it sliding back.",
+      "sizes": {
+        "files/clip-left-arm.stl": "111 × 40 × 40 mm, up to 89 g",
+        "files/clip-right-arm.stl": "111 × 40 × 40 mm, up to 89 g",
+        "files/cork-2mm.dxf": "90 × 100 mm",
+        "files/fit-test.stl": "78 × 30 × 40 mm, up to 17 g",
+        "files/tray-6mm.dxf": "90 × 100 mm",
+        "files/tray-printed.stl": "90 × 100 × 6 mm, up to 67 g"
+      },
+      "files": [
+        "files/clip-left-arm.stl",
+        "files/clip-right-arm.stl",
+        "files/cork-2mm.dxf",
+        "files/cork-2mm.svg",
+        "files/fit-test.stl",
+        "files/model.step",
+        "files/tray-6mm.dxf",
+        "files/tray-6mm.svg",
+        "files/tray-printed.stl"
+      ],
+      "picture": "view.png"
     }
   ],
   "created": "2026-12-26T22:56:01.117Z",
-  "updated": "2026-12-28T19:49:21.975Z"
+  "updated": "2027-01-02T05:51:49.829Z"
 }

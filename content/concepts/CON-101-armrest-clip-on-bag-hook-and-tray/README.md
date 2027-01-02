@@ -2,22 +2,22 @@
 
 CON-101, an idea for the [Park Chair with Arms (Fabregas)](https://donaldbell.github.io/augmented_artifacts/specimens/SPC-017.html#CON-101) in the Field Archive.
 
-## Rev B: the one to make
+## Rev C: the one to make
 
-![The Rev B design on the real object](rev-b/view.png)
+![The Rev C design on the real object](rev-c/view.png)
 
-A design proposal for a small table and bag hook that clips onto the armrest of a park chair. The tray would be flat with no rim, so a slim can, a wide bottle or a glass could all stand on it. A backpack's top loop would hang from the hook outside, off the ground.
+A design proposal for a small table and bag hook that would clip onto a park chair's armrest, near the front, where the tray would sit level. The tray would be flat with no rim, so a slim can, a wide bottle or a glass could all stand on it. A backpack's top loop would hang from the hook outside.
 
 | Part | How | Material | Files |
 | --- | --- | --- | --- |
-| Clip with bag hook | 3D print | PETG or ASA. Print the one for your arm of the chair, right or left as you sit. It prints standing on its back end with no supports. Use 4 walls and 40% infill or more | [clip-right-arm.stl](rev-b/files/clip-right-arm.stl) (111 × 40 × 40 mm, up to 89 g)<br>[clip-left-arm.stl](rev-b/files/clip-left-arm.stl) (111 × 40 × 40 mm, up to 89 g) |
-| Tray, cut | laser cut | 6 mm birch plywood. Countersink the four holes by hand and oil or varnish it. You need only one tray, cut or printed | [tray-6mm.dxf](rev-b/files/tray-6mm.dxf) (90 × 100 mm)<br>[tray-6mm.svg](rev-b/files/tray-6mm.svg) |
-| Tray, printed | 3D print | PETG or ASA. Instead of the plywood one. The screw holes are already countersunk | [tray-printed.stl](rev-b/files/tray-printed.stl) (90 × 100 × 6 mm, up to 67 g) |
-| Tray top | laser cut | 2 mm cork sheet. Scissors work too. Glue it on after the screws are in | [cork-2mm.dxf](rev-b/files/cork-2mm.dxf) (90 × 100 mm)<br>[cork-2mm.svg](rev-b/files/cork-2mm.svg) |
+| Clip with bag hook | 3D print | PETG or ASA. Print the one for your arm of the chair, right or left as you sit. It is the only part that differs from Rev B. It prints standing on its back end with no supports. Use 4 walls and 40% infill or more | [clip-right-arm.stl](rev-c/files/clip-right-arm.stl) (111 × 40 × 40 mm, up to 89 g)<br>[clip-left-arm.stl](rev-c/files/clip-left-arm.stl) (111 × 40 × 40 mm, up to 89 g) |
+| Tray, cut | laser cut | 6 mm birch plywood. Countersink the four holes by hand and oil or varnish it. You need only one tray, cut or printed, and a Rev B tray fits too | [tray-6mm.dxf](rev-c/files/tray-6mm.dxf) (90 × 100 mm)<br>[tray-6mm.svg](rev-c/files/tray-6mm.svg) |
+| Tray, printed | 3D print | PETG or ASA. Instead of the plywood one. The screw holes are already countersunk. You need only one tray, and a Rev B tray fits too | [tray-printed.stl](rev-c/files/tray-printed.stl) (90 × 100 × 6 mm, up to 67 g) |
+| Tray top | laser cut | 2 mm cork sheet. Scissors work too. Glue it on after the screws are in. A Rev B one fits too | [cork-2mm.dxf](rev-c/files/cork-2mm.dxf) (90 × 100 mm)<br>[cork-2mm.svg](rev-c/files/cork-2mm.svg) |
 | Rubber strip | buy | 2 mm self-adhesive rubber, 50 × 40 mm |  |
 | 4 × Wood screws | buy | 3.5 × 12 mm, countersunk |  |
 
-[How to make it, and what's still open](rev-b/README.md). Nobody has built or load-tested it yet.
+[How to make it, and what's still open](rev-c/README.md). Nobody has built or load-tested it yet.
 
 # Rev A: the quick concept
 
