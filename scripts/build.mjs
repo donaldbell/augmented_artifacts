@@ -144,7 +144,9 @@ async function readConceptFolders() {
       }
       const rev = await readNewestRevision(c, dir, folder);
       const tests = await readFieldTests(c, dir);
-      found.push({ ...c, art, rev, tests, files: `${REPO_URL}/tree/main/content/concepts/${encodeURIComponent(folder)}` });
+      // A concept with a GitHub repository of its own links there instead of to its folder here.
+      const project = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(c.project) ? c.project : null;
+      found.push({ ...c, art, rev, tests, files: project || `${REPO_URL}/tree/main/content/concepts/${encodeURIComponent(folder)}` });
     } catch (err) {
       pictureFailures++;   // so its pictures aren't cleaned away while it's broken
       console.warn(`  ! skipped concept folder ${folder}: ${err.message}`);
