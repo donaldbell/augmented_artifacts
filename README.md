@@ -21,4 +21,4 @@ It doesn't cover other people's work:
 - The street furniture's own designs, and the drawings and documents the site links to, belong to their makers and publishers.
 - The Maker Project Lab name and logo are only for giving credit.
 
-The concepts are proposals. Unless a concept says otherwise, nobody has built or load-tested it, and it comes with no warranty.
+The concepts are proposals. Unless a concept says otherwise, nobody has built or load-tested it. Some have a field test: somebody made that revision and tried it on the real object, and the page says what happened. That isn't a load test. Everything here comes with no warranty.

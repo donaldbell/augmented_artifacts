@@ -143,7 +143,8 @@ async function readConceptFolders() {
         art = await preparePictures([{ id, file }], 'concepts', c.code);
       }
       const rev = await readNewestRevision(c, dir, folder);
-      found.push({ ...c, art, rev, files: `${REPO_URL}/tree/main/content/concepts/${encodeURIComponent(folder)}` });
+      const tests = await readFieldTests(c, dir);
+      found.push({ ...c, art, rev, tests, files: `${REPO_URL}/tree/main/content/concepts/${encodeURIComponent(folder)}` });
     } catch (err) {
       pictureFailures++;   // so its pictures aren't cleaned away while it's broken
       console.warn(`  ! skipped concept folder ${folder}: ${err.message}`);
@@ -172,6 +173,26 @@ async function readNewestRevision(concept, dir, folder) {
     console.warn(`  ! left Rev ${rev.letter} off ${concept.code}: ${err.message}`);
     return null;
   }
+}
+
+// Any revision somebody has made and tried on the real object, newest first. It stays on the page when a later revision replaces it.
+async function readFieldTests(concept, dir) {
+  const tests = [];
+  for (const rev of Array.isArray(concept.revs) ? concept.revs : []) {
+    const t = rev.test;
+    if (!t) continue;
+    if (!/^[B-Z]$/.test(rev.letter) || !/^\d{4}-\d\d-\d\d$/.test(t.date) || !t.tried) { console.warn(`  ! left a field test off ${concept.code}: it needs a revision, a date and what was tried`); continue; }
+    const photos = [];
+    for (const p of t.photos || []) {
+      const file = path.join(dir, `rev-${rev.letter.toLowerCase()}`, path.basename(p.file));
+      if (!existsSync(file)) continue;
+      const id = `att${createHash('sha1').update(await readFile(file)).digest('hex').slice(0, 14)}`;
+      const [pic] = await preparePictures([{ id, file }], 'concepts', concept.code);
+      if (pic) photos.push({ pic, says: p.says || '' });
+    }
+    tests.unshift({ letter: rev.letter, date: t.date, tried: t.tried, found: t.found || '', photos });
+  }
+  return tests;
 }
 
 // Removes pictures that are no longer used. Skipped if any picture
@@ -295,7 +316,27 @@ function pageShell({ prefix, title, tally, backLink, body }) {
 `;
 }
 
-function renderRevision(rev, headline, sizes) {
+const longDate = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// Trying something once isn't a load test, so the page never says it's been tested without saying that too.
+function renderStanding(rev, tests) {
+  const own = tests.find(t => t.letter === rev.letter);
+  if (own) return `Built and tried on the real object on ${longDate(own.date)}, but not load-tested.`;
+  return tests.length ? `Nobody has built or load-tested Rev ${esc(rev.letter)} yet. Rev ${esc(tests[0].letter)} was built and tried, as described below.` : 'Nobody has built or load-tested it yet.';
+}
+
+function renderFieldTest(test, headline) {
+  const sizes = '(max-width: 680px) calc(100vw - 92px), 340px';
+  return `
+        <section class="field-test" aria-label="Field test of Rev ${esc(test.letter)}">
+          <h4>Field test of Rev ${esc(test.letter)}, ${longDate(test.date)}</h4>
+          <p><b>Tried:</b> ${esc(test.tried)}</p>${test.found ? `
+          <p><b>Found:</b> ${esc(test.found)}</p>` : ''}${test.photos.length ? `
+          <div class="shots">${test.photos.map(({ pic, says }) => `<figure>${picture(pic, { alt: says || `${headline}, Rev ${test.letter}, being tried on the real object`, sizes, prefix: '../', load: 'lazy' })}${says ? `<figcaption aria-hidden="true">${esc(says)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+        </section>`;
+}
+
+function renderRevision(rev, headline, sizes, tests) {
   const link = (f, text = f.split('/').pop()) => `<a href="${esc(`${rev.raw}/${f}`)}">${esc(text)}</a>`;
   const group = (how, title) => {
     const rows = rev.parts.filter(p => p.how === how && p.files.length);
@@ -314,7 +355,7 @@ function renderRevision(rev, headline, sizes) {
           <h5>To buy</h5>
           <ul>${buy.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
           <p>Also: ${rev.extra.map(f => link(f, names[f])).join(', ')}.</p>
-          <p>Nobody has built or load-tested it yet. <a href="${esc(rev.guide)}">How to make it, and what&rsquo;s still open</a></p>
+          <p>${renderStanding(rev, tests)} <a href="${esc(rev.guide)}">How to make it, and what&rsquo;s still open</a></p>
           </div>
         </section>`;
 }
@@ -342,9 +383,9 @@ function renderConceptCard(concept, specimenCode, sizes) {
     <div class="concept-card" id="${esc(concept.code)}">
       ${art}
       <div class="concept-body">
-        <div class="concept-id">${esc(concept.code)} &middot; branch of ${esc(specimenCode)}</div>
+        <div class="concept-id">${esc(concept.code)} &middot; branch of ${esc(specimenCode)}${concept.tests?.length ? ' &middot; field-tested' : ''}</div>
         <h3>${esc(headline)}</h3>
-        ${rows}${concept.rev ? renderRevision(concept.rev, headline, sizes) : ''}${concept.files ? `
+        ${rows}${concept.rev ? renderRevision(concept.rev, headline, sizes, concept.tests) : ''}${(concept.tests || []).map(t => renderFieldTest(t, headline)).join('')}${concept.files ? `
         <a class="concept-files" href="${esc(concept.files)}">Everything for ${esc(concept.code)} on GitHub</a>` : ''}
       </div>
     </div>`;
@@ -421,7 +462,8 @@ function renderArchiveCard(specimen, index) {
         <h3 class="archive-name">${esc(specimen.name)}</h3>
         <div class="archive-meta">
           ${specimen.neighborhood ? `<div class="chip">${esc(specimen.neighborhood)}</div>` : ''}
-          <div class="chip">${specimen.conceptCount} concept${specimen.conceptCount === 1 ? '' : 's'}</div>
+          <div class="chip">${specimen.conceptCount} concept${specimen.conceptCount === 1 ? '' : 's'}</div>${specimen.testedCount ? `
+          <div class="chip">${specimen.testedCount} field-tested</div>` : ''}
         </div>
       </div>
     </a>`;
@@ -523,6 +565,7 @@ async function main() {
 
   for (const specimen of specimens) {
     specimen.conceptCount = (conceptsBySpecimen.get(specimen.id) || []).length;
+    specimen.testedCount = (conceptsBySpecimen.get(specimen.id) || []).filter(c => c.tests?.length).length;
   }
 
   console.log('Writing pages...');
